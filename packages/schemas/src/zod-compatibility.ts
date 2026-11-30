@@ -17,11 +17,26 @@ export const LegacyPositiveNumberSchema = z.union([
   z.literal(Number.POSITIVE_INFINITY),
 ]);
 
+// Mirrors Zod 3's getParsedType(): an "object" is any non-null object that is not an
+// array, a thenable (then + catch functions), a Map, a Set or a Date. Buffers and class
+// instances therefore pass, as they did in 0.15.0.
+function isZod3Object(input: unknown): boolean {
+  if (typeof input !== "object" || input === null) return false;
+  if (
+    Array.isArray(input) ||
+    input instanceof Map ||
+    input instanceof Set ||
+    input instanceof Date
+  ) {
+    return false;
+  }
+  const candidate = input as { then?: unknown; catch?: unknown };
+  return !(typeof candidate.then === "function" && typeof candidate.catch === "function");
+}
+
 export function plainObject<Schema extends z.ZodObject>(schema: Schema) {
   return z.preprocess((input: z.input<Schema>, ctx) => {
-    const prototype =
-      typeof input === "object" && input !== null ? Object.getPrototypeOf(input) : undefined;
-    if (prototype !== Object.prototype && prototype !== null) {
+    if (!isZod3Object(input)) {
       ctx.addIssue({ code: "invalid_type", expected: "object", input });
     }
     return input;

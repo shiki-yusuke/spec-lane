@@ -21,6 +21,18 @@ describe("legacy object inputs", () => {
     expect(ChangeSchema.safeParse(value).success).toBe(false);
   });
 
+  it("accepts a Buffer as a profile section, as Zod 3 did (YAML !!binary)", () => {
+    expect(
+      ProfileSchema.safeParse({ ...profile, required_commands: Buffer.from("a") }).success,
+    ).toBe(true);
+  });
+
+  it("rejects a thenable as change metadata, as Zod 3 did", () => {
+    // biome-ignore lint/suspicious/noThenProperty: a thenable is the input under test.
+    const thenable = { then() {}, catch() {} };
+    expect(ChangeSchema.safeParse(thenable).success).toBe(false);
+  });
+
   it("rejects a mistyped __proto__ entry in a profile record", () => {
     const existing_ssot = JSON.parse('{"__proto__": 7}');
     expect(ProfileSchema.safeParse({ ...profile, existing_ssot }).success).toBe(false);
