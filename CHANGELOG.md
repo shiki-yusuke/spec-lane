@@ -6,6 +6,10 @@ deprecation period.
 
 ## Unreleased
 
+### Docs
+
+- Clarify that estimate/v2 abstaining with `NOVEL_SURFACE_UNKNOWN` for an undeclared target `novel_surface` is specified behavior in spec-lane 1.0 (S7(3) decision, no behavior change).
+
 ## 0.15.0
 
 A minor release. Adds `lane work check`, a read-only SessionStart hook check that warns when the current Claude Code / Codex session is not bound to the in-progress task_run, so orphan usage is caught while the work is running instead of after merge. `lane work run` now passes `LANE_WORK_TASK_RUN` to its child (additive).

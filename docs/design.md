@@ -1314,11 +1314,21 @@ v2 のみ」）。
 書くことはしない）。母集団側の cohort 判定は `CalibrationObservation` に追加した任意
 `cohort` フィールドで行うが、この機能より前に記録された observation は全て `cohort` を
 持たない — これを「一致扱い」にはせず `MODEL_GENERATION_MISMATCH` として除外する
-（`excluded_by_reason`）。つまり本機能導入直後は cohort タグ付き observation が蓄積するまで
-`estimate/v2` は恒常的に `INSUFFICIENT_POPULATION` で abstain する設計であり、これは
-バグではなく「捏造しない」honesty モデルの意図した挙動。`NOVEL_SURFACE_UNKNOWN` は
-blocking reason だが `--novel-surface established|novel` の人間宣言（`source:
-"manual_declaration"` の provenance 付きで revision に記録）で解除できる。
+（`excluded_by_reason`）。
+
+cohort 設定済みで `--novel-surface` を省略すると、対象 intent の `novel_surface` は `"unknown"`
+となる。`estimate/v2` は k-NN の前にこの値を判定し、適格な observation の件数にかかわらず
+`decision_v2` を `abstained` とし、理由に `NOVEL_SURFACE_UNKNOWN` を記録する。これは
+spec-lane 1.0 の仕様（S7(3)）。
+
+対象 intent の実態に合わせて、既知の領域なら `lane estimate <id> --novel-surface established`、
+新規の領域なら `lane estimate <id> --novel-surface novel` を使う。人間による宣言で解除するのは
+novelty の判定だけで、cohort タグ付きの適格な observation が足りなければ引き続き
+`INSUFFICIENT_POPULATION` で abstain する。
+
+宣言は `source: "manual_declaration"` と宣言時刻を添えて revision の
+`novel_surface_declaration` に記録する。保存する `predictors.novel_surface` は `"unknown"` のまま。
+距離計算では、対象と observation のどちらかが `"unknown"` なら `novel_surface` の次元だけを除く。
 
 **global v1 が abstain しても v2 予測を保持する（I-2026-11-11-estimate-v2-global-v1-gate）**:
 `buildEstimateRevision` は冒頭で `targetIntentId`（推定対象 intent、必須）と同じ `intent_id` の
