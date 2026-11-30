@@ -9,7 +9,7 @@ jobs:
   build-test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: actions/setup-node@v4
         with:
@@ -34,7 +34,7 @@ jobs:
       # (not a floating tag) because this step checks out code from a DIFFERENT repository
       # than the one CI is running in.
       - name: Checkout upstream contracts repo (design-critic pin verification, R39/R40)
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: shiki-yusuke/ai-agent-skills-playbook
           path: .upstream/ai-agent-skills-playbook
