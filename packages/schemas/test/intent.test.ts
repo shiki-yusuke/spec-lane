@@ -1,5 +1,21 @@
 import { describe, expect, it } from "vitest";
-import { IntentSchema, PremiseEvidenceSchema } from "../src/intent.js";
+import { BudgetConstraintSchema, IntentSchema, PremiseEvidenceSchema } from "../src/intent.js";
+
+describe("BudgetConstraintSchema.limit", () => {
+  const budget = { provider: "any", unit: "usd" };
+
+  it("preserves a positive infinite budget from legacy input", () => {
+    expect(BudgetConstraintSchema.parse({ ...budget, limit: Number.POSITIVE_INFINITY }).limit).toBe(
+      Number.POSITIVE_INFINITY,
+    );
+  });
+
+  it("rejects a negative infinite budget", () => {
+    expect(
+      BudgetConstraintSchema.safeParse({ ...budget, limit: Number.NEGATIVE_INFINITY }).success,
+    ).toBe(false);
+  });
+});
 
 // Gate-port review (2026-08-06) — premise_evidence discriminated union negative cases
 // (gate-port-spec.md §6's required extras). core/gate.ts's premiseEvidenceGate is what

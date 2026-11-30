@@ -1,4 +1,10 @@
 import { z } from "zod";
+import {
+  LegacyIntegerSchema,
+  LegacyNonnegativeNumberSchema,
+  LegacyNumberSchema,
+  typedRecord,
+} from "./zod-compatibility.js";
 
 // design.md §4.1 — agent-cost's real `measure --format json` contract (protocol_version
 // "measure/v1", published 2026-07-31 in the agent-cost README's "Machine consumption"
@@ -18,11 +24,11 @@ import { z } from "zod";
 // this resolves.
 
 const AgentCostTotalsSchema = z.object({
-  tokens: z.number().nonnegative(),
-  priced_tokens: z.number().nonnegative(),
-  unpriced_tokens: z.number().nonnegative(),
-  estimated_cost_usd: z.number().nonnegative(),
-  credits: z.number().nonnegative(),
+  tokens: LegacyNonnegativeNumberSchema,
+  priced_tokens: LegacyNonnegativeNumberSchema,
+  unpriced_tokens: LegacyNonnegativeNumberSchema,
+  estimated_cost_usd: LegacyNonnegativeNumberSchema,
+  credits: LegacyNonnegativeNumberSchema,
 });
 export type AgentCostTotals = z.infer<typeof AgentCostTotalsSchema>;
 
@@ -42,11 +48,11 @@ export const AgentCostRowSchema = z
     agent: z.enum(["claude", "codex"]).nullable(),
     model: z.string().nullable(),
     token_kind: z.string().nullable(),
-    tokens: z.number().nonnegative(),
-    priced_tokens: z.number().nonnegative(),
-    unpriced_tokens: z.number().nonnegative(),
-    estimated_cost_usd: z.number().nonnegative(),
-    credits: z.number().nonnegative(),
+    tokens: LegacyNonnegativeNumberSchema,
+    priced_tokens: LegacyNonnegativeNumberSchema,
+    unpriced_tokens: LegacyNonnegativeNumberSchema,
+    estimated_cost_usd: LegacyNonnegativeNumberSchema,
+    credits: LegacyNonnegativeNumberSchema,
     pricing_status: z.enum(["unpriced", "lower_bound", "priced"]),
   })
   .passthrough();
@@ -72,7 +78,7 @@ export const AgentCostMeasureResultSchema = z.object({
     sha256: z.string(),
   }),
   session_ids: z.array(z.string()),
-  sessions: z.record(z.string(), AgentCostSessionEntrySchema),
+  sessions: typedRecord(AgentCostSessionEntrySchema),
   total: z.object({
     rows: z.array(AgentCostRowSchema),
     totals: AgentCostTotalsSchema,
@@ -85,11 +91,11 @@ export const AgentCostMeasureResultSchema = z.object({
   producer_version: z.string().optional(),
   accounting_basis: z.string().optional(),
   data_quality: z.object({
-    malformed_events: z.number().int().nonnegative(),
-    skipped_files: z.number().int().nonnegative(),
-    negative_deltas: z.number().int().nonnegative(),
-    unpriced_tokens: z.number().nonnegative(),
-    source_quality: z.record(z.string(), z.number()),
+    malformed_events: LegacyIntegerSchema.nonnegative(),
+    skipped_files: LegacyIntegerSchema.nonnegative(),
+    negative_deltas: LegacyIntegerSchema.nonnegative(),
+    unpriced_tokens: LegacyNonnegativeNumberSchema,
+    source_quality: typedRecord(LegacyNumberSchema),
     // RULE-01 (revised, sol impl review 2): optional numbers so a 0.1.x payload (none of
     // these three present) still validates -- integer / non-negative / finite eligibility
     // is classified by RULE-07, not rejected here. `.int().nonnegative()` alone would make
@@ -97,9 +103,9 @@ export const AgentCostMeasureResultSchema = z.object({
     // eligibility check see and report it as unclean, so that classification is
     // deliberately left to RULE-07, not enforced at this schema boundary.
     // duplicate_rows_skipped is RULE-08: recorded, never a reason.
-    duplicate_rows_skipped: z.number().optional(),
-    conflicting_duplicate_groups: z.number().optional(),
-    missing_dedup_identity_rows: z.number().optional(),
+    duplicate_rows_skipped: LegacyNumberSchema.optional(),
+    conflicting_duplicate_groups: LegacyNumberSchema.optional(),
+    missing_dedup_identity_rows: LegacyNumberSchema.optional(),
   }),
 });
 export type AgentCostMeasureResult = z.infer<typeof AgentCostMeasureResultSchema>;
@@ -118,11 +124,11 @@ const AgentCostReportRowSchema = z
     agent: z.enum(["claude", "codex"]).nullable(),
     model: z.string().nullable(),
     token_kind: z.string().nullable(),
-    tokens: z.number().nonnegative(),
-    priced_tokens: z.number().nonnegative(),
-    unpriced_tokens: z.number().nonnegative(),
-    estimated_cost_usd: z.number().nonnegative(),
-    credits: z.number().nonnegative(),
+    tokens: LegacyNonnegativeNumberSchema,
+    priced_tokens: LegacyNonnegativeNumberSchema,
+    unpriced_tokens: LegacyNonnegativeNumberSchema,
+    estimated_cost_usd: LegacyNonnegativeNumberSchema,
+    credits: LegacyNonnegativeNumberSchema,
     pricing_status: z.enum(["unpriced", "lower_bound", "priced"]),
   })
   .passthrough();
@@ -142,10 +148,10 @@ export const AgentCostReportResultSchema = z.object({
   }),
   group_by: z.array(z.string()),
   data_quality: z.object({
-    malformed_events: z.number().int().nonnegative(),
-    skipped_files: z.number().int().nonnegative(),
-    negative_deltas: z.number().int().nonnegative(),
-    unpriced_tokens: z.number().nonnegative(),
+    malformed_events: LegacyIntegerSchema.nonnegative(),
+    skipped_files: LegacyIntegerSchema.nonnegative(),
+    negative_deltas: LegacyIntegerSchema.nonnegative(),
+    unpriced_tokens: LegacyNonnegativeNumberSchema,
   }),
   rows: z.array(AgentCostReportRowSchema),
 });

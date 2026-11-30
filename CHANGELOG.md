@@ -10,6 +10,10 @@ deprecation period.
 
 - Clarify that estimate/v2 abstaining with `NOVEL_SURFACE_UNKNOWN` for an undeclared target `novel_surface` is specified behavior in spec-lane 1.0 (S7(3) decision, no behavior change).
 
+### Security
+
+- Upgrade Zod 3 to 4 (`^4.6.7`) in core, schemas, and cli to fix GHSA-mrhx-c7xc-m3w5, a memory exhaustion issue when validating oversized constrained collections. The npm package declares Zod 4 as a runtime dependency. The generated Draft 7 JSON Schemas are byte-identical. Runtime parsing preserves legacy datetime forms, omitted generic-metric `data`, integers outside the safe-integer range, and Infinity where the field's constraints allow it. Fields with only optional or defaulted children reject the same non-object inputs as Zod 3 (arrays, Sets, Maps, Dates, thenables), and typed records validate `__proto__` values before discarding them. CLI diagnostics use Zod 4 wording; exit codes for file inputs are unchanged. Known programmatic-only differences (not reachable from YAML/JSON files): inherited keys and Promise values passed to typed records, and the number of issues reported alongside a `__proto__` issue. Dependabot groups dependency updates weekly.
+
 ## 0.15.0
 
 A minor release. Adds `lane work check`, a read-only SessionStart hook check that warns when the current Claude Code / Codex session is not bound to the in-progress task_run, so orphan usage is caught while the work is running instead of after merge. `lane work run` now passes `LANE_WORK_TASK_RUN` to its child (additive).

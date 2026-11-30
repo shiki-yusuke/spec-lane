@@ -1,8 +1,10 @@
 import {
   type CalibrationObservation,
   CalibrationObservationSchema,
+  LegacyNumberSchema,
   type MeasurementQuality,
   type RiskLevel,
+  plainObject,
 } from "@lane/schemas";
 import { z } from "zod";
 
@@ -18,14 +20,14 @@ import { z } from "zod";
 // clear reason (never silently skipped, never guessed) rather than reverse-engineering
 // every historical ledger format from the reference implementation's own history.
 
-const LegacyLedgerUsageSchema = z
-  .object({
-    claude_input_tokens: z.number().optional(),
-    claude_output_tokens: z.number().optional(),
-    codex_input_tokens: z.number().optional(),
-    codex_output_tokens: z.number().optional(),
-  })
-  .passthrough();
+const LegacyLedgerUsageSchema = plainObject(
+  z.looseObject({
+    claude_input_tokens: LegacyNumberSchema.optional(),
+    claude_output_tokens: LegacyNumberSchema.optional(),
+    codex_input_tokens: LegacyNumberSchema.optional(),
+    codex_output_tokens: LegacyNumberSchema.optional(),
+  }),
+);
 
 const LegacyLedgerEntrySchema = z
   .object({
@@ -34,7 +36,7 @@ const LegacyLedgerEntrySchema = z
     data_state: z.string(),
     included_in_kpi: z.boolean(),
     usage: LegacyLedgerUsageSchema.optional(),
-    cost_usd_estimate: z.number().optional(),
+    cost_usd_estimate: LegacyNumberSchema.optional(),
     pricing_version: z.string().optional(),
   })
   .passthrough();
@@ -46,21 +48,21 @@ const LegacyLaneStateSchema = z
   })
   .passthrough();
 
-const LegacyIntentSchema = z
-  .object({
-    intent: z
-      .object({
+const LegacyIntentSchema = plainObject(
+  z.looseObject({
+    intent: plainObject(
+      z.object({
         risk_level: z.string().optional(),
         declared_risk: z.string().optional(),
-      })
-      .optional(),
-    ai_inferred_scope: z
-      .object({
+      }),
+    ).optional(),
+    ai_inferred_scope: plainObject(
+      z.object({
         affected_layers: z.array(z.string()).optional(),
-      })
-      .optional(),
-  })
-  .passthrough();
+      }),
+    ).optional(),
+  }),
+);
 
 const USABLE_DATA_STATES = new Set(["has_usage", "zero_tokens"]);
 const KNOWN_RISK = new Set<string>(["low", "medium", "high"]);

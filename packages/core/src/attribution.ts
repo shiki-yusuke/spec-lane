@@ -32,7 +32,7 @@ export class MalformedBindingRecordCaptureError extends Error {
     readonly issues: readonly ZodIssue[],
   ) {
     super(
-      `malformed attribution/v2 capture data on session_bound (session=${sessionId}, task_run=${taskRunId}): ${issues.map((i) => `${i.path.join(".")}: ${i.message}`).join("; ")}`,
+      `malformed attribution/v2 capture data on session_bound (session=${sessionId}, task_run=${taskRunId}): ${issues.map((i) => `${i.path.map(String).join(".")}: ${i.message}`).join("; ")}`,
     );
     this.name = "MalformedBindingRecordCaptureError";
   }

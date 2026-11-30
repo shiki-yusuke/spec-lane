@@ -153,6 +153,20 @@ describe("parseLaneState version dispatch", () => {
     expect(migrated.phase_history).toHaveLength(1);
   });
 
+  it("preserves legacy integer retry counts above the safe-integer limit", () => {
+    const retry_count = 9007199254740992;
+    const state = { ...v1Fixture, phase_history: [{ ...v1Fixture.phase_history[0], retry_count }] };
+    expect(parseLaneState(state).phase_history[0]?.retry_count).toBe(retry_count);
+  });
+
+  it("rejects fractional retry counts", () => {
+    const state = {
+      ...v1Fixture,
+      phase_history: [{ ...v1Fixture.phase_history[0], retry_count: 1.5 }],
+    };
+    expect(() => parseLaneState(state)).toThrow();
+  });
+
   // spec-lane 0.5.1 regression: a real "1.0" file's open phase_history entry
   // ("in_progress") must migrate cleanly, not raise an invalid_enum_value error.
   it("migrates a pre-rev2 (v1) file with an in_progress phase_history entry, all the way to v3", () => {

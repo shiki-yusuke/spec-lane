@@ -23,6 +23,7 @@ import {
   ReworkClassificationSchema,
   RulesetMigrationSchema,
   WeakeningAcknowledgementSchema,
+  plainObject,
 } from "@lane/schemas";
 import { z } from "zod";
 import { recomputeIncludedInKpi, upsertLedgerEntry } from "./ledger.js";
@@ -85,25 +86,15 @@ const DoneOverlaySchema = z
     // Additive/defaulted: does not bump DONE_OVERLAY_SCHEMA_VERSION, since an *existing*
     // overlay file's meaning is unchanged by this field's mere presence or absence -- a
     // pre-fix overlay simply parses with every array empty and no gate_ruleset_version.
-    state_delta: z
-      .object({
+    // issue #50 — a loose object preserves fields written by future versions on read/rewrite.
+    state_delta: plainObject(
+      z.looseObject({
         effective_risk_log: z.array(EffectiveRiskEvaluationSchema).default([]),
         ruleset_migrations: z.array(RulesetMigrationSchema).default([]),
         weakening_acknowledgements: z.array(WeakeningAcknowledgementSchema).default([]),
         gate_ruleset_version: z.string().optional(),
-      })
-      // issue #50 — was `.strict()`; a 0.10.x binary's outer z.object() (no passthrough)
-      // already dropped any field this schema didn't know about, so state_delta itself never
-      // needed to reject unknown keys to prevent data loss -- it only needed to keep validating
-      // its own known fields. `.passthrough()` here (matching the outer object, above) lets a
-      // future binary's state_delta addition survive an 0.11.x read/rewrite instead of being
-      // stripped or rejected.
-      .passthrough()
-      .default({
-        effective_risk_log: [],
-        ruleset_migrations: [],
-        weakening_acknowledgements: [],
       }),
+    ).prefault({}),
     // 合意 §B3 — the rework classification for this lane, recorded write-once: either at
     // creation (`advance --phase 5_done --rework-*`) or later by `lane rework-classify`
     // (setReworkClassification, which refuses to overwrite an existing one).

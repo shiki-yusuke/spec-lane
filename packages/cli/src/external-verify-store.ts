@@ -9,6 +9,7 @@ import {
 } from "node:fs";
 import { homedir } from "node:os";
 import { dirname, join } from "node:path";
+import { plainObject } from "@lane/schemas";
 import { parse as parseYaml } from "yaml";
 import { z } from "zod";
 
@@ -39,11 +40,11 @@ export const EXTERNAL_VERIFY_STORE_FILENAME = "external-verify.yaml";
 // file, under a key nothing reads. That is precisely the "hide the operator's typo behind the
 // wrong diagnosis" failure the throwing behaviour below exists to avoid, so the two have to
 // agree.
-const StoreSchema = z
-  .object({
+const StoreSchema = plainObject(
+  z.strictObject({
     allowed_command_digests: z.array(z.string().min(1)).default([]),
-  })
-  .strict();
+  }),
+);
 
 /**
  * `~/.config/lane/external-verify.yaml`, derived from `homedir()` ONLY.

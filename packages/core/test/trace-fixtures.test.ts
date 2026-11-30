@@ -29,8 +29,8 @@ function reasonCodesOf(reasons: string[]): string[] {
   return reasons.map((r) => r.split(":")[0]?.trim() ?? r);
 }
 
-function zodPathToken(path: (string | number)[]): string {
-  return `$.${path.join(".")}`;
+function zodPathToken(path: PropertyKey[]): string {
+  return `$.${path.map(String).join(".")}`;
 }
 
 function checkEvent(event: unknown): { category: "accept" | "reject"; reasons: string[] } {

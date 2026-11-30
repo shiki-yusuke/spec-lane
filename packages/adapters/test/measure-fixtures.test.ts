@@ -43,8 +43,8 @@ function readFixtureJson(filename: string): unknown {
   return JSON.parse(readFileSync(join(FIXTURES_DIR, filename), "utf-8"));
 }
 
-function zodPathToken(path: (string | number)[]): string {
-  return `$.${path.join(".")}`;
+function zodPathToken(path: PropertyKey[]): string {
+  return `$.${path.map(String).join(".")}`;
 }
 
 interface CheckResult {

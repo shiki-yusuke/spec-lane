@@ -14,7 +14,9 @@ import type { CommandResult } from "./start.js";
 function summarizeParseError(err: unknown): string {
   if (err instanceof ZodError) {
     const first = err.issues[0];
-    const firstSummary = first ? `${first.path.join(".")}: ${first.message}` : "no issues?";
+    const firstSummary = first
+      ? `${first.path.map(String).join(".")}: ${first.message}`
+      : "no issues?";
     return `${err.issues.length} validation issue(s), first: ${firstSummary}`;
   }
   return err instanceof Error ? err.message : String(err);

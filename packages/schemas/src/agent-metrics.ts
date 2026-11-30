@@ -1,4 +1,9 @@
 import { z } from "zod";
+import {
+  LegacyIntegerSchema,
+  LegacyNonnegativeNumberSchema,
+  plainObject,
+} from "./zod-compatibility.js";
 
 // design.md §4.5 — agent-metrics:v1 / token-usage:v1, the external, normative contract
 // this module implements a TS mirror of. Source of truth: ai-agent-skills-playbook's
@@ -46,14 +51,14 @@ export const RepositorySchema = z
   .strict();
 export type Repository = z.infer<typeof RepositorySchema>;
 
-export const ChangeSchema = z
-  .object({
+export const ChangeSchema = plainObject(
+  z.strictObject({
     type: z.string().min(1).optional(),
-    number: z.number().int().nonnegative().optional(),
+    number: LegacyIntegerSchema.nonnegative().optional(),
     url: z.string().min(1).optional(),
     head_sha: z.string().min(1).optional(),
-  })
-  .strict();
+  }),
+);
 export type Change = z.infer<typeof ChangeSchema>;
 
 // Protocol doc section 4: closed set, kept at agent-cost's own native granularity.
@@ -87,11 +92,11 @@ export const TokenUsageRecordSchema = z
     agent: z.string().min(1),
     model: z.string().min(1),
     token_kind: TokenKindSchema,
-    tokens: z.number().int().nonnegative(),
-    priced_tokens: z.number().int().nonnegative().optional(),
-    unpriced_tokens: z.number().int().nonnegative().optional(),
-    estimated_cost_usd: z.number().nonnegative().optional(),
-    credits: z.number().nonnegative().optional(),
+    tokens: LegacyIntegerSchema.nonnegative(),
+    priced_tokens: LegacyIntegerSchema.nonnegative().optional(),
+    unpriced_tokens: LegacyIntegerSchema.nonnegative().optional(),
+    estimated_cost_usd: LegacyNonnegativeNumberSchema.optional(),
+    credits: LegacyNonnegativeNumberSchema.optional(),
     pricing_status: PricingStatusSchema,
   })
   .strict();
@@ -109,9 +114,9 @@ export type Omission = z.infer<typeof OmissionSchema>;
 export const CoverageSchema = z
   .object({
     status: z.enum(["complete", "partial", "no_data"]),
-    eligible_entries: z.number().int().nonnegative(),
-    measured_entries: z.number().int().nonnegative(),
-    excluded_entries: z.number().int().nonnegative(),
+    eligible_entries: LegacyIntegerSchema.nonnegative(),
+    measured_entries: LegacyIntegerSchema.nonnegative(),
+    excluded_entries: LegacyIntegerSchema.nonnegative(),
     omissions: z.array(OmissionSchema).optional(),
   })
   .strict();
@@ -138,7 +143,8 @@ const AgentMetricsEnvelopeBaseSchema = z.object({
   repository: RepositorySchema,
   change: ChangeSchema.optional(),
   generated_at: AgentMetricsUtcTimestampSchema,
-  data: z.unknown(),
+  // Keep the generic envelope's legacy input and output shape under Zod 4.
+  data: z.unknown().optional(),
 });
 
 export const AgentMetricsEnvelopeSchema = AgentMetricsEnvelopeBaseSchema.strict();
