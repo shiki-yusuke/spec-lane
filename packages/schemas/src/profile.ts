@@ -70,13 +70,14 @@ const TestCoverageFloorSchema = z.object({
 // Defaults below are the M1 implementation-time defaults called out as an open item in
 // §12.1; they are not derived from any real calibration data and should be revisited once
 // real calibration observations exist.
+// Prefaults send an omitted object through its child defaults in Zod 4.
 const DistanceCapsSchema = z
   .object({
     files_touched_estimate: z.number().positive().default(50),
     layers_crossed: z.number().positive().default(10),
     spec_rule_count: z.number().positive().default(30),
   })
-  .default({});
+  .prefault({});
 
 // M0 spec-lane 0.5.0 — estimate/v2's cohort identity for THIS repo/profile (M0 spec §6).
 // Deliberately optional and with no defaults of any kind: a missing field here is never
@@ -124,10 +125,10 @@ export const ProfileSchema = z.object({
   extra_lenses: z.array(z.string()).default([]),
   layer_ownership: z.record(z.string(), z.array(z.string())).default({}),
   risk_auto_upgrade: z.array(RiskUpgradeRuleSchema).default([]),
-  required_commands: RequiredCommandsSchema.default({}),
+  required_commands: RequiredCommandsSchema.prefault({}),
   forbidden_paths_for_low_risk: z.array(z.string()).default([]),
-  isomorphism_rules: IsomorphismRulesSchema.default({}),
-  test_coverage_floor: TestCoverageFloorSchema.default({}),
+  isomorphism_rules: IsomorphismRulesSchema.prefault({}),
+  test_coverage_floor: TestCoverageFloorSchema.prefault({}),
   distance_caps: DistanceCapsSchema,
   estimate: EstimateConfigSchema,
   // I-2026-08-18-design-critic-injection R33 — "Where the profile forbids the override, the

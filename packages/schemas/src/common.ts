@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { zonedDateTimeSchema } from "./datetime.js";
 
 // design.md §2.2 — shared across intent/critic/estimate/calibration/lane-state.
 export const RiskLevelSchema = z.enum(["low", "medium", "high"]);
@@ -12,7 +13,5 @@ export const MeasurementQualitySchema = z.enum(["observed", "reconstructed", "im
 export type MeasurementQuality = z.infer<typeof MeasurementQualitySchema>;
 
 // the Python reference implementation's now_iso() (orchestrator.py) emits datetime.now(JST).isoformat(), which
-// produces a "+09:00" offset, not a "Z" suffix. zod's z.string().datetime() defaults to
-// requiring "Z" and would reject every timestamp lane itself writes, so all
-// operational timestamps in these schemas use this offset-permitting variant instead.
-export const Iso8601Schema = z.string().datetime({ offset: true });
+// produces a "+09:00" offset, so operational timestamps allow both offsets and a "Z" suffix.
+export const Iso8601Schema = zonedDateTimeSchema({ offset: true });

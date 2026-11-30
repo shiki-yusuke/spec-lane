@@ -138,7 +138,8 @@ const AgentMetricsEnvelopeBaseSchema = z.object({
   repository: RepositorySchema,
   change: ChangeSchema.optional(),
   generated_at: AgentMetricsUtcTimestampSchema,
-  data: z.unknown(),
+  // Keep the generic envelope's legacy input and output shape under Zod 4.
+  data: z.unknown().optional(),
 });
 
 export const AgentMetricsEnvelopeSchema = AgentMetricsEnvelopeBaseSchema.strict();

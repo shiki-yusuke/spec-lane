@@ -1,10 +1,11 @@
 import { z } from "zod";
+import { zonedDateTimeSchema } from "./datetime.js";
 
 // design.md §4 — agent-cost's facts.py Fact type re-declared as a lane-side contract.
 // lane never imports agent-cost as a package (sol 裁定, §4.1); it calls the agent-cost
 // CLI as a subprocess and validates its JSON stdout against this schema line-by-line.
 export const FactSchema = z.object({
-  occurred_at_utc: z.string().datetime(),
+  occurred_at_utc: zonedDateTimeSchema(),
   agent: z.enum(["claude", "codex"]),
   session_id: z.string().nullable(),
   model_key: z.string(),

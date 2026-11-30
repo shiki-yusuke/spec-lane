@@ -35,10 +35,10 @@ function expectReasonCode(codes: string[], expected: string): void {
   expect(matches, `expected one of ${JSON.stringify(codes)} to match "${expected}"`).toBe(true);
 }
 
-function zodPathToken(path: (string | number)[]): string {
+function zodPathToken(path: PropertyKey[]): string {
   let token = "$";
   for (const segment of path) {
-    token += typeof segment === "number" ? `[${segment}]` : `.${segment}`;
+    token += typeof segment === "number" ? `[${segment}]` : `.${String(segment)}`;
   }
   return token;
 }

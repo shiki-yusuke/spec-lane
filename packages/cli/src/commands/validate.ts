@@ -24,7 +24,7 @@ import { laneStateExists, readLaneState, writeLaneState } from "../state-store.j
 import type { CommandResult } from "./start.js";
 
 interface ZodErrorLike {
-  issues: { path: (string | number)[]; message: string }[];
+  issues: { path: PropertyKey[]; message: string }[];
 }
 
 /**
@@ -69,7 +69,7 @@ function isZodErrorLike(err: unknown): err is ZodErrorLike {
 function formatZodError(fileLabel: string, error: ZodErrorLike): string {
   return error.issues
     .map((issue) => {
-      const path = issue.path.length > 0 ? issue.path.join(".") : "(root)";
+      const path = issue.path.length > 0 ? issue.path.map(String).join(".") : "(root)";
       return `${fileLabel}: ${path}: ${issue.message}`;
     })
     .join("\n");

@@ -29,10 +29,10 @@ function reasonCodesOf(reasons: string[]): string[] {
   return reasons.map((r) => r.split(":")[0]?.trim() ?? r);
 }
 
-function zodPathToken(path: (string | number)[]): string {
+function zodPathToken(path: PropertyKey[]): string {
   let token = "$";
   for (const segment of path) {
-    token += typeof segment === "number" ? `[${segment}]` : `.${segment}`;
+    token += typeof segment === "number" ? `[${segment}]` : `.${String(segment)}`;
   }
   return token;
 }

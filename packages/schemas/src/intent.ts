@@ -34,17 +34,14 @@ export type BudgetConstraint = z.infer<typeof BudgetConstraintSchema>;
 // MP-8 (2026-08-08, sol ruling point 6) — zod's default enum error message ("Invalid
 // enum value. Expected 'live' | 'data' | 'code-only', received '...'") gave `lane
 // validate` (MP-7's formatZodError) nothing better to surface than that generic text.
-// This fixes the message at the schema layer itself via zod's own errorMap, so no CLI
+// This fixes the message at the schema layer itself via zod's error hook, so no CLI
 // code ever needs to redefine the enum or pattern-match the generic issue to produce a
 // better message — formatZodError() picks this up verbatim, unchanged.
 const PremiseEvidenceMethodSchema = z.enum(["live", "data", "code-only"], {
-  errorMap: (issue, ctx) => {
-    if (issue.code === z.ZodIssueCode.invalid_enum_value) {
-      return {
-        message: `premise_evidence.method must be one of live|data|code-only (got: ${JSON.stringify(ctx.data)})`,
-      };
+  error: (issue) => {
+    if (issue.code === "invalid_value" && typeof issue.input === "string") {
+      return `premise_evidence.method must be one of live|data|code-only (got: ${JSON.stringify(issue.input)})`;
     }
-    return { message: ctx.defaultError };
   },
 });
 

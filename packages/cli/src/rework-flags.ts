@@ -54,7 +54,7 @@ export function parseReworkFlags(
   const parsed = ReworkClassificationSchema.safeParse(candidate);
   if (parsed.success) return { ok: true, value: parsed.data };
   const issues = parsed.error.issues
-    .map((issue) => `${issue.path.join(".") || "(root)"}: ${issue.message}`)
+    .map((issue) => `${issue.path.map(String).join(".") || "(root)"}: ${issue.message}`)
     .join("; ");
   return { ok: false, message: `invalid rework classification -- ${issues}` };
 }

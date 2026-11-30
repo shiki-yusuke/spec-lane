@@ -99,11 +99,8 @@ const DoneOverlaySchema = z
       // future binary's state_delta addition survive an 0.11.x read/rewrite instead of being
       // stripped or rejected.
       .passthrough()
-      .default({
-        effective_risk_log: [],
-        ruleset_migrations: [],
-        weakening_acknowledgements: [],
-      }),
+      // Parse the child defaults so each read gets its own arrays.
+      .prefault({}),
     // 合意 §B3 — the rework classification for this lane, recorded write-once: either at
     // creation (`advance --phase 5_done --rework-*`) or later by `lane rework-classify`
     // (setReworkClassification, which refuses to overwrite an existing one).

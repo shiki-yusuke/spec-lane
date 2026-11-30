@@ -10,6 +10,10 @@ deprecation period.
 
 - Clarify that estimate/v2 abstaining with `NOVEL_SURFACE_UNKNOWN` for an undeclared target `novel_surface` is specified behavior in spec-lane 1.0 (S7(3) decision, no behavior change).
 
+### Security
+
+- Upgrade zod 3 -> 4 (`^4.6.7`) in core, schemas and cli to fix GHSA-mrhx-c7xc-m3w5 (memory exhaustion while validating oversized constrained collections; no 3.x fix exists). Generated JSON Schemas under `packages/schemas/generated/` are byte-identical (now produced with zod's `z.toJSONSchema` plus a Draft 7 compatibility pass instead of zod-to-json-schema). Inputs accepted by 0.15.0 are still accepted (legacy datetime forms and an omitted generic-metric `data` keep parsing). Visible differences: raw zod diagnostics have zod 4 wording, and `.int()` now rejects integers outside the safe-integer range. The npm package bundles zod and ships no type declarations, so installs are unaffected. Weekly grouped Dependabot updates are added.
+
 ## 0.15.0
 
 A minor release. Adds `lane work check`, a read-only SessionStart hook check that warns when the current Claude Code / Codex session is not bound to the in-progress task_run, so orphan usage is caught while the work is running instead of after merge. `lane work run` now passes `LANE_WORK_TASK_RUN` to its child (additive).
