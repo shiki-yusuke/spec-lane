@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { LegacyIntegerSchema } from "./zod-compatibility.js";
 
 // M0 spec-lane 0.5.0 — mirrors ai-agent-skills-playbook's
 // contracts/attribution/v1/{binding-record,audit-result}.schema.json. Source of truth:
@@ -200,7 +201,7 @@ const AuditResultBaseSchema = z.object({
         z
           .object({
             session_id: z.string().min(1),
-            tokens: z.number().int().nonnegative(),
+            tokens: LegacyIntegerSchema.nonnegative(),
           })
           .strict(),
       ),
@@ -212,8 +213,8 @@ const AuditResultBaseSchema = z.object({
     .strict(),
   tokens: z
     .object({
-      exact_attributed: z.number().int().nonnegative().nullable(),
-      total_measured: z.number().int().nonnegative().nullable(),
+      exact_attributed: LegacyIntegerSchema.nonnegative().nullable(),
+      total_measured: LegacyIntegerSchema.nonnegative().nullable(),
     })
     .strict(),
   research_eligible: z.boolean(),

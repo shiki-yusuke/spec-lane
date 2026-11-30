@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { ConfidenceSchema, Iso8601Schema } from "./common.js";
 import { KnowledgeTaxonomySchema } from "./taxonomy.js";
+import { LegacyNumberSchema } from "./zod-compatibility.js";
 
 // re-exported so callers of critic.ts can import taxonomy from either module, matching
 // design.md's "critic.taxonomy と同一集合を共有" note.
@@ -10,7 +11,7 @@ export type { KnowledgeTaxonomy } from "./taxonomy.js";
 // design.md §2.8.
 export const KnowledgeRefSchema = z.object({
   record_id: z.string(),
-  score: z.number(),
+  score: LegacyNumberSchema,
   matched_by: z.enum(["path", "path_prefix", "taxonomy_bonus"]),
   scoring_version: z.string(),
 });

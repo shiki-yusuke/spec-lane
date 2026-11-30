@@ -12,7 +12,7 @@ deprecation period.
 
 ### Security
 
-- Upgrade zod 3 -> 4 (`^4.6.7`) in core, schemas and cli to fix GHSA-mrhx-c7xc-m3w5 (memory exhaustion while validating oversized constrained collections; no 3.x fix exists). Generated JSON Schemas under `packages/schemas/generated/` are byte-identical (now produced with zod's `z.toJSONSchema` plus a Draft 7 compatibility pass instead of zod-to-json-schema). Inputs accepted by 0.15.0 are still accepted (legacy datetime forms and an omitted generic-metric `data` keep parsing). Visible differences: raw zod diagnostics have zod 4 wording, and `.int()` now rejects integers outside the safe-integer range. The npm package bundles zod and ships no type declarations, so installs are unaffected. Weekly grouped Dependabot updates are added.
+- Upgrade Zod 3 to 4 (`^4.6.7`) in core, schemas, and cli to fix GHSA-mrhx-c7xc-m3w5, a memory exhaustion issue when validating oversized constrained collections. The npm package declares Zod 4 as a runtime dependency. The generated Draft 7 JSON Schemas are byte-identical. Runtime parsing preserves legacy datetime forms, omitted generic-metric `data`, integers outside the safe-integer range, and Infinity where the field's constraints allow it. Fields with only optional or defaulted children require plain objects, and typed records validate `__proto__` values before discarding them. CLI diagnostics use Zod 4 wording and retain the same exit codes. Dependabot groups dependency updates weekly.
 
 ## 0.15.0
 

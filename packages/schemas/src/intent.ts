@@ -1,11 +1,12 @@
 import { z } from "zod";
 import { ConfidenceSchema, Iso8601Schema, RiskLevelSchema } from "./common.js";
+import { LegacyIntegerSchema, LegacyPositiveNumberSchema } from "./zod-compatibility.js";
 
 // design.md §2.2.
 export const BudgetConstraintSchema = z.object({
   provider: z.enum(["claude", "codex", "any"]),
   unit: z.enum(["usd", "credits"]),
-  limit: z.number().positive(),
+  limit: LegacyPositiveNumberSchema,
 });
 export type BudgetConstraint = z.infer<typeof BudgetConstraintSchema>;
 
@@ -115,7 +116,7 @@ export const ExternalVerifyCommandSchema = z.object({
           "external_verify.argv elements must not contain a NUL character (spawnSync throws on one)",
         ),
     ),
-  timeout_seconds: z.number().int().min(1).max(600).default(60),
+  timeout_seconds: LegacyIntegerSchema.min(1).max(600).default(60),
 });
 export type ExternalVerifyCommand = z.infer<typeof ExternalVerifyCommandSchema>;
 

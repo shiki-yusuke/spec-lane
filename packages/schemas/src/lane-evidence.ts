@@ -5,6 +5,7 @@ import {
   RulesetMigrationSchema,
   WeakeningAcknowledgementSchema,
 } from "./lane-state.js";
+import { LegacyIntegerSchema, LegacyNonnegativeNumberSchema } from "./zod-compatibility.js";
 
 // M0 spec-lane 0.5.0 — `lane evidence export --format lane-evidence:v1`. **Owned by
 // spec-lane, not ai-agent-skills-playbook, for now** (M0 spec §5): this is a first-cut
@@ -28,9 +29,9 @@ export type DigestedArtifact = z.infer<typeof DigestedArtifactSchema>;
 
 const SuccessCriteriaMatrixSummarySchema = z
   .object({
-    row_count: z.number().int().nonnegative(),
-    covered_by_none_count: z.number().int().nonnegative(),
-    negation_test_missing_count: z.number().int().nonnegative(),
+    row_count: LegacyIntegerSchema.nonnegative(),
+    covered_by_none_count: LegacyIntegerSchema.nonnegative(),
+    negation_test_missing_count: LegacyIntegerSchema.nonnegative(),
   })
   .strict();
 
@@ -42,7 +43,7 @@ const ConsensusAckSummarySchema = z
     spec_digest: Sha256HexSchema,
     verification_digest: Sha256HexSchema,
     override_reason_present: z.boolean(),
-    pending_deviation_count: z.number().int().nonnegative(),
+    pending_deviation_count: LegacyIntegerSchema.nonnegative(),
   })
   .strict();
 
@@ -66,10 +67,10 @@ const DoneOverlaySummarySchema = z
 
 const LedgerSummarySchema = z
   .object({
-    entry_count: z.number().int().nonnegative(),
-    included_in_kpi_count: z.number().int().nonnegative(),
-    total_tokens: z.number().nonnegative().nullable(),
-    total_cost_usd: z.number().nonnegative().nullable(),
+    entry_count: LegacyIntegerSchema.nonnegative(),
+    included_in_kpi_count: LegacyIntegerSchema.nonnegative(),
+    total_tokens: LegacyNonnegativeNumberSchema.nullable(),
+    total_cost_usd: LegacyNonnegativeNumberSchema.nullable(),
     sources: z.array(z.enum(["manual", "claude_jsonl_auto", "codex_sqlite_auto"])),
     // I-2026-09-10-agent-cost-v2-basis-gate RULE-35 — always emitted (this object is
     // `.strict()`, so these are required, not optional): the normalized bases of the

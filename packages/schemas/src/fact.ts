@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { zonedDateTimeSchema } from "./datetime.js";
+import { LegacyIntegerSchema } from "./zod-compatibility.js";
 
 // design.md §4 — agent-cost's facts.py Fact type re-declared as a lane-side contract.
 // lane never imports agent-cost as a package (sol 裁定, §4.1); it calls the agent-cost
@@ -17,7 +18,7 @@ export const FactSchema = z.object({
     "cache_write_unknown",
     "output",
   ]),
-  tokens: z.number().int().nonnegative(),
+  tokens: LegacyIntegerSchema.nonnegative(),
   mode: z.enum(["fast", "normal", "unknown"]).default("unknown"),
   source_quality: z
     .enum(["ok", "first_event_delta", "identity_missing", "output_lower_bound"])

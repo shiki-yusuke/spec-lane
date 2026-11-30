@@ -19,6 +19,11 @@ import { LaneStateSchemaV3 } from "../src/lane-state.js";
 import { ProfileSchema } from "../src/profile.js";
 import { ReworkClassificationSchema } from "../src/rework-classification.js";
 import { VerificationSchema } from "../src/verification.js";
+import {
+  LegacyNonnegativeNumberSchema,
+  LegacyNumberSchema,
+  LegacyPositiveNumberSchema,
+} from "../src/zod-compatibility.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const outDir = join(__dirname, "..", "generated");
@@ -37,6 +42,12 @@ const targets: Array<{ name: string; schema: z.ZodType }> = [
 ];
 
 type JsonSchema = z.core.JSONSchema.BaseSchema;
+
+const numbersAllowingInfinity = new Set<z.core.$ZodType>([
+  LegacyNumberSchema,
+  LegacyNonnegativeNumberSchema,
+  LegacyPositiveNumberSchema,
+]);
 
 // Preserve the published Draft 7 representation, including keyword order.
 function formatDraft7(schema: JsonSchema): JsonSchema {
@@ -125,6 +136,12 @@ for (const { name, schema } of targets) {
     reused: "inline",
     override: ({ zodSchema, jsonSchema }) => {
       const def = zodSchema._zod.def;
+      // Infinity can occur after decoding YAML or JSON, so only emit the finite branch.
+      if (numbersAllowingInfinity.has(zodSchema) && jsonSchema.anyOf) {
+        const [finite] = jsonSchema.anyOf;
+        jsonSchema.anyOf = undefined;
+        Object.assign(jsonSchema, finite);
+      }
       // Literal discriminators already make these branches mutually exclusive.
       if (def.type === "union" && "discriminator" in def && jsonSchema.oneOf) {
         jsonSchema.anyOf = jsonSchema.oneOf;

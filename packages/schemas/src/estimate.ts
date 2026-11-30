@@ -2,6 +2,11 @@ import { z } from "zod";
 import { Iso8601Schema, MeasurementQualitySchema, RiskLevelSchema } from "./common.js";
 import { EstimateV2DecisionSchema } from "./estimate-v2.js";
 import { PhaseSchema } from "./phase.js";
+import {
+  LegacyIntegerSchema,
+  LegacyNonnegativeNumberSchema,
+  LegacyNumberSchema,
+} from "./zod-compatibility.js";
 
 // design.md §2.6.
 export const ImpactScanSnapshotSchema = z.object({
@@ -20,11 +25,11 @@ export type ImpactScanSnapshot = z.infer<typeof ImpactScanSnapshotSchema>;
 // spec_rule_count is null (not 0) before Phase 2 completes. novel_surface is a 3-state
 // value so an empty knowledge DB is never silently read as "definitely novel".
 export const PredictorsSchema = z.object({
-  files_touched_estimate: z.number().int().nonnegative().nullable(),
-  files_touched_observed: z.number().int().nonnegative().nullable(),
-  layers_crossed: z.number().int().nonnegative().nullable(),
+  files_touched_estimate: LegacyIntegerSchema.nonnegative().nullable(),
+  files_touched_observed: LegacyIntegerSchema.nonnegative().nullable(),
+  layers_crossed: LegacyIntegerSchema.nonnegative().nullable(),
   risk_class: RiskLevelSchema,
-  spec_rule_count: z.number().int().nonnegative().nullable(),
+  spec_rule_count: LegacyIntegerSchema.nonnegative().nullable(),
   novel_surface: z.enum(["true", "false", "unknown"]),
 });
 export type Predictors = z.infer<typeof PredictorsSchema>;
@@ -44,7 +49,7 @@ export const NeighborSchema = z.object({
   // additionalProperties: false here, so an old JSON-Schema consumer rejects it).
   record_id: z.string().optional(),
   intent_id: z.string(),
-  distance: z.number().nonnegative(),
+  distance: LegacyNonnegativeNumberSchema,
   measurement_quality: MeasurementQualitySchema,
 });
 export type Neighbor = z.infer<typeof NeighborSchema>;
@@ -93,7 +98,7 @@ export const EstimateRevisionSchema = z
     token_basis: z.string().optional(),
     neighbors: z.array(NeighborSchema),
     population_condition: z.object({
-      population_size: z.number().int().nonnegative(),
+      population_size: LegacyIntegerSchema.nonnegative(),
       // "abstained" (MP-8 abstain-first fix) — the (basis-eligible) population was too
       // small for a k-NN prediction and no reference table was given; this revision
       // carries no `predicted` at all (see the field's own doc comment above). Distinct
@@ -101,8 +106,8 @@ export const EstimateRevisionSchema = z
       // *does* carry a predicted value -- a caller-supplied manual guess.
       method: z.enum(["knn_quantile", "reference_table", "manual_fallback", "abstained"]),
       experimental: z.boolean().describe("Always true when population_size < 30."),
-      leave_one_out_p50_error: z.number().optional(),
-      leave_one_out_p80_coverage: z.number().optional(),
+      leave_one_out_p50_error: LegacyNumberSchema.optional(),
+      leave_one_out_p80_coverage: LegacyNumberSchema.optional(),
     }),
     // M0 spec-lane 0.5.0 (M0 spec §6) — the estimate/v2 contract-shaped decision this
     // revision carries. Optional so a pre-v2 revision (this schema's v1 shape, all fields

@@ -2,6 +2,11 @@ import { z } from "zod";
 import { Iso8601Schema, RiskLevelSchema } from "./common.js";
 import { EstimateV2ReasonCodeSchema } from "./estimate-v2.js";
 import { PhaseSchema } from "./phase.js";
+import {
+  LegacyIntegerSchema,
+  LegacyNonnegativeNumberSchema,
+  plainObject,
+} from "./zod-compatibility.js";
 
 // design.md §2.5 — the Python reference implementation's lane-state.schema.json declared
 // phase_history[].result as an enum with no "in_progress" value, yet the running code path
@@ -13,7 +18,7 @@ export const PhaseHistoryEntrySchema = z.object({
   started_at: Iso8601Schema,
   ended_at: Iso8601Schema.optional(),
   result: z.enum(["in_progress", "completed", "halted", "needs_revision", "aborted"]),
-  retry_count: z.number().int().nonnegative().default(0),
+  retry_count: LegacyIntegerSchema.nonnegative().default(0),
 });
 export type PhaseHistoryEntry = z.infer<typeof PhaseHistoryEntrySchema>;
 
@@ -29,21 +34,23 @@ export type HaltInfo = z.infer<typeof HaltInfoSchema>;
 
 export const RetryLogEntrySchema = z.object({
   fingerprint: z.string().describe("failure kind + error signature"),
-  count: z.number().int().min(1),
-  limit: z.number().int().min(1).optional(),
+  count: LegacyIntegerSchema.min(1),
+  limit: LegacyIntegerSchema.min(1).optional(),
   last_seen_at: Iso8601Schema.optional(),
 });
 export type RetryLogEntry = z.infer<typeof RetryLogEntrySchema>;
 
 // design.md §3.6/§10 Goodhart guard: this is aggregate process telemetry, not a per-person
 // metric, so none of these keys may collide with core/goodhart.ts's PERSONAL_DIMENSION_KEYS.
-export const MetricsSchema = z.object({
-  ai_drafted: z.boolean().optional(),
-  human_intervention_count: z.number().int().nonnegative().optional(),
-  halt_count: z.number().int().nonnegative().optional(),
-  false_halt_count: z.number().int().nonnegative().optional(),
-  rework_commit_count: z.number().int().nonnegative().optional(),
-});
+export const MetricsSchema = plainObject(
+  z.object({
+    ai_drafted: z.boolean().optional(),
+    human_intervention_count: LegacyIntegerSchema.nonnegative().optional(),
+    halt_count: LegacyIntegerSchema.nonnegative().optional(),
+    false_halt_count: LegacyIntegerSchema.nonnegative().optional(),
+    rework_commit_count: LegacyIntegerSchema.nonnegative().optional(),
+  }),
+);
 export type Metrics = z.infer<typeof MetricsSchema>;
 
 // design.md §2.5 — previously an ad-hoc dict; now a typed ledger entry. Field names are a
@@ -68,9 +75,9 @@ export type Metrics = z.infer<typeof MetricsSchema>;
 export const BasisHistoryEntrySchema = z.object({
   accounting_basis: z.string(),
   producer_version: z.string().nullable(),
-  tokens: z.number().nonnegative().nullable(),
-  cost_usd: z.number().nonnegative().nullable(),
-  cost_credits: z.number().nonnegative().nullable(),
+  tokens: LegacyNonnegativeNumberSchema.nullable(),
+  cost_usd: LegacyNonnegativeNumberSchema.nullable(),
+  cost_credits: LegacyNonnegativeNumberSchema.nullable(),
   recorded_at: Iso8601Schema,
 });
 export type BasisHistoryEntry = z.infer<typeof BasisHistoryEntrySchema>;
@@ -83,10 +90,10 @@ const LedgerEntryCommonFields = {
   data_state: z.enum(["no_data", "zero_tokens", "has_usage", "import_failed", "superseded"]),
   confidence: z.enum(["imported_windowed", "imported_lane", "estimated", "manual"]),
   included_in_kpi: z.boolean(),
-  tokens: z.number().nonnegative().nullable(),
-  turns: z.number().int().nonnegative().nullable(),
-  cost_usd: z.number().nonnegative().nullable(),
-  cost_credits: z.number().nonnegative().nullable(),
+  tokens: LegacyNonnegativeNumberSchema.nullable(),
+  turns: LegacyIntegerSchema.nonnegative().nullable(),
+  cost_usd: LegacyNonnegativeNumberSchema.nullable(),
+  cost_credits: LegacyNonnegativeNumberSchema.nullable(),
   pricing_version: z.string().nullable(),
   pricing_as_of: Iso8601Schema.nullable(),
   imported_at: Iso8601Schema,
@@ -146,10 +153,10 @@ const LedgerEntrySchemaV2Legacy = z.object({
   data_state: z.enum(["no_data", "zero_tokens", "has_usage", "import_failed", "superseded"]),
   confidence: z.enum(["imported_windowed", "imported_lane", "estimated", "manual"]),
   included_in_kpi: z.boolean(),
-  tokens: z.number().nonnegative().nullable(),
-  turns: z.number().int().nonnegative().nullable(),
-  cost_usd: z.number().nonnegative().nullable(),
-  cost_credits: z.number().nonnegative().nullable(),
+  tokens: LegacyNonnegativeNumberSchema.nullable(),
+  turns: LegacyIntegerSchema.nonnegative().nullable(),
+  cost_usd: LegacyNonnegativeNumberSchema.nullable(),
+  cost_credits: LegacyNonnegativeNumberSchema.nullable(),
   pricing_version: z.string().nullable(),
   pricing_as_of: Iso8601Schema.nullable(),
   imported_at: Iso8601Schema,
@@ -281,8 +288,8 @@ export const ExternalVerifySnapshotSchema = z.object({
 });
 export type ExternalVerifySnapshot = z.infer<typeof ExternalVerifySnapshotSchema>;
 
-export const GateSnapshotsSchema = z
-  .object({
+export const GateSnapshotsSchema = plainObject(
+  z.object({
     premise_evidence: PremiseEvidenceSnapshotSchema.optional(),
     success_criteria: SuccessCriteriaSnapshotSchema.optional(),
     // Deleted (not merely left stale) by a successful 3_implement -> 4_verify that ran with no
@@ -290,8 +297,8 @@ export const GateSnapshotsSchema = z
     // 3_implement, and dropped the configuration would still carry the old record, making "not
     // configured this time" look like "verified" (architect review 9-9).
     external_verify: ExternalVerifySnapshotSchema.optional(),
-  })
-  .optional();
+  }),
+).optional();
 export type GateSnapshots = z.infer<typeof GateSnapshotsSchema>;
 
 // A promotion attempt that found a strictly-weaker snapshot-vs-current diff and was let

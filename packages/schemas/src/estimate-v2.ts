@@ -1,4 +1,10 @@
 import { z } from "zod";
+import {
+  LegacyIntegerSchema,
+  LegacyNonnegativeNumberSchema,
+  LegacyNumberSchema,
+  typedRecord,
+} from "./zod-compatibility.js";
 
 // M0 spec-lane 0.5.0 — mirrors ai-agent-skills-playbook's
 // contracts/estimate/v2/estimate-decision.schema.json (structural layer). Source of
@@ -51,8 +57,8 @@ export type EstimateV2Target = z.infer<typeof EstimateV2TargetSchema>;
 
 const EstimateV2PredictedSchema = z
   .object({
-    p50: z.number().nonnegative(),
-    p80: z.number().nonnegative(),
+    p50: LegacyNonnegativeNumberSchema,
+    p80: LegacyNonnegativeNumberSchema,
     value_status: z.enum(["estimated", "lower_bound"]),
   })
   .strict();
@@ -68,8 +74,8 @@ const EstimateV2DecisionFieldSchema = z
 const EstimateV2ApplicabilitySchema = z
   .object({
     status: z.enum(["in_domain", "out_of_domain", "unknown"]),
-    nearest_distance: z.number().nonnegative().optional(),
-    distance_threshold: z.number().nonnegative().optional(),
+    nearest_distance: LegacyNonnegativeNumberSchema.optional(),
+    distance_threshold: LegacyNonnegativeNumberSchema.optional(),
   })
   .strict();
 
@@ -90,9 +96,9 @@ export type EstimateV2Cohort = z.infer<typeof EstimateV2CohortSchema>;
 
 const EstimateV2PopulationSchema = z
   .object({
-    candidate_count: z.number().int().nonnegative(),
-    eligible_count: z.number().int().nonnegative(),
-    excluded_by_reason: z.record(z.string(), z.number()),
+    candidate_count: LegacyIntegerSchema.nonnegative(),
+    eligible_count: LegacyIntegerSchema.nonnegative(),
+    excluded_by_reason: typedRecord(LegacyNumberSchema),
   })
   .strict();
 
@@ -100,10 +106,10 @@ const EstimateV2PredictionIntervalSchema = z
   .object({
     status: z.enum(["available", "insufficient_data"]),
     level: z.number().gt(0).lt(1).optional(),
-    lower: z.number().nonnegative().optional(),
-    upper: z.number().nonnegative().optional(),
+    lower: LegacyNonnegativeNumberSchema.optional(),
+    upper: LegacyNonnegativeNumberSchema.optional(),
     method: z.string().min(1).optional(),
-    calibration_sample_size: z.number().int().min(1).optional(),
+    calibration_sample_size: LegacyIntegerSchema.min(1).optional(),
   })
   .strict()
   .superRefine((interval, ctx) => {
