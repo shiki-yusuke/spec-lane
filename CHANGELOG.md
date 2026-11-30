@@ -6,6 +6,10 @@ deprecation period.
 
 ## Unreleased
 
+## 0.16.0
+
+A minor release. Fixes GHSA-mrhx-c7xc-m3w5 by moving core, schemas, and cli to Zod 4; the generated JSON Schemas are byte-identical and file inputs are accepted exactly as in 0.15.0 (exit codes unchanged, diagnostic wording follows Zod 4). Also documents that estimate/v2 abstains with `NOVEL_SURFACE_UNKNOWN` when `novel_surface` is undeclared. No breaking change to persisted schemas or the CLI.
+
 ### Docs
 
 - Clarify that estimate/v2 abstaining with `NOVEL_SURFACE_UNKNOWN` for an undeclared target `novel_surface` is specified behavior in spec-lane 1.0 (S7(3) decision, no behavior change).
