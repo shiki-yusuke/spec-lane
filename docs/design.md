@@ -1313,10 +1313,12 @@ v2 のみ」）。
 `CohortNotConfiguredError` を投げて **書き込み全体を止める**（v1 のみの revision を黙って
 書くことはしない）。母集団側の cohort 判定は `CalibrationObservation` に追加した任意
 `cohort` フィールドで行うが、この機能より前に記録された observation は全て `cohort` を
-持たない — これを「一致扱い」にはせず `MODEL_GENERATION_MISMATCH` として除外する
-（`excluded_by_reason`）。
+持たない — これを「一致扱い」にはせず除外する（`excluded_by_reason`）。理由は、
+`knn_ineligibility_reasons` 自体が未記録なら `MIXED_OR_UNATTRIBUTED_USAGE`、記録済みで
+cohort だけが無ければ `MODEL_GENERATION_MISMATCH`。
 
-cohort 設定済みで `--novel-surface` を省略すると、対象 intent の `novel_surface` は `"unknown"`
+cohort 設定済みで `--novel-surface` を省略すると、推定時に組み立てる `predictors.novel_surface`
+（intent schema にこの項目はない）は `"unknown"`
 となる。`estimate/v2` は k-NN の前にこの値を判定し、適格な observation の件数にかかわらず
 `decision_v2` を `abstained` とし、理由に `NOVEL_SURFACE_UNKNOWN` を記録する。これは
 spec-lane 1.0 の仕様（S7(3)）。

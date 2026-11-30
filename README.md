@@ -513,8 +513,11 @@ there is no third "best guess anyway" state.
 This requires a `profile.estimate.cohort` block (`agent_type`, `model_provider`,
 `model_generation`, `model_id`, `routing_policy_digest`, `prompt_policy_digest`,
 `execution_profile_digest` — see `profiles/generic.profile.yaml` for where it would go).
-Without it, `lane estimate` refuses to write. With a cohort configured and no
-`--novel-surface` flag, the target intent's `novel_surface` is `"unknown"`, so
+Without it, `lane estimate` refuses to write. Observations recorded without a cohort
+tag are never treated as a silent match; they are excluded from the v2 eligible
+population. With a cohort configured and no `--novel-surface` flag, the
+estimation predictor `predictors.novel_surface` (built at estimate time; the intent
+schema has no such field) is `"unknown"`, so
 `decision_v2` is `abstained` with `NOVEL_SURFACE_UNKNOWN` regardless of how many
 observations are eligible. This is the specified behavior in spec-lane 1.0.
 
