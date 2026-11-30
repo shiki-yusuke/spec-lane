@@ -513,13 +513,23 @@ there is no third "best guess anyway" state.
 This requires a `profile.estimate.cohort` block (`agent_type`, `model_provider`,
 `model_generation`, `model_id`, `routing_policy_digest`, `prompt_policy_digest`,
 `execution_profile_digest` — see `profiles/generic.profile.yaml` for where it would go).
-Without it, `lane estimate` refuses to write anything at all rather than guess. Because no
-calibration observation recorded before this feature existed carries a cohort tag,
-`estimate/v2` is *expected* to abstain `INSUFFICIENT_POPULATION` for a while after
-upgrading — that's the honesty model working as designed, not a bug: it never treats an
-untagged historical observation as a silent match. `--novel-surface established|novel`
-resolves a `NOVEL_SURFACE_UNKNOWN` abstain with an explicit human declaration, recorded
-with provenance on the revision.
+Without it, `lane estimate` refuses to write. Observations recorded without a cohort
+tag are never treated as a silent match; they are excluded from the v2 eligible
+population. With a cohort configured and no `--novel-surface` flag, the
+estimation predictor `predictors.novel_surface` (built at estimate time; the intent
+schema has no such field) is `"unknown"`, so
+`decision_v2` is `abstained` with `NOVEL_SURFACE_UNKNOWN` regardless of how many
+observations are eligible. This is the specified behavior in spec-lane 1.0.
+
+Choose the declaration that matches the target intent. Use `lane estimate <id> --novel-surface established`
+for an established surface or `lane estimate <id> --novel-surface novel` for a novel one.
+The v2 novelty check runs before k-NN. A declaration clears only that check, so v2
+can still abstain with `INSUFFICIENT_POPULATION`, for example while too few
+cohort-tagged observations are available after an upgrade.
+
+The revision records the declaration and its provenance in `novel_surface_declaration`.
+The stored `predictors.novel_surface` stays `"unknown"`. If either side of a distance
+comparison has `"unknown"`, only the novelty dimension is omitted.
 
 ## The public measurement pipeline
 
