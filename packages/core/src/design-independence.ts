@@ -2,9 +2,9 @@ import type { CriticReview, DesignOptionsDoc, EngineRef } from "@lane/schemas";
 import { type CatalogBackedDesignMessage, formatDesignMessage } from "./design-messages.js";
 import {
   type DerivedStatus,
-  type ReasonRecord,
   deriveIndependenceStatus,
   evaluateQualifying,
+  type ReasonRecord,
   engineRefIssues as vendoredEngineRefIssues,
 } from "./vendor/derive-independence/v1/derive-independence.mjs";
 

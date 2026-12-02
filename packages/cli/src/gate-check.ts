@@ -1,17 +1,17 @@
 import { realpathSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
 import {
+  canonicalVerificationContent,
+  computeDigest,
+  computeExternalVerifyDigest,
   DEFAULT_GATES,
   type Diagnostic,
   type ExternalVerifyOutcome,
   type ExternalVerifyRefusal,
+  evaluateGates,
   type GateContext,
   type GateEvaluation,
   type GateTrigger,
-  canonicalVerificationContent,
-  computeDigest,
-  computeExternalVerifyDigest,
-  evaluateGates,
   isExternalVerifyTrigger,
   loadProfile,
   planExternalVerify,
@@ -22,8 +22,8 @@ import { readCriticIfExists } from "./critic-store.js";
 import { readDesignAttestation } from "./design-attestation-store.js";
 import { readActiveDesignOptionsIfExists } from "./design-options-store.js";
 import {
-  type ExternalVerifyRunner,
   defaultExternalVerifyRunner,
+  type ExternalVerifyRunner,
 } from "./external-verify-runner.js";
 import { readExternalVerifyStore } from "./external-verify-store.js";
 import { gitWorktreeRootChain } from "./git-info.js";

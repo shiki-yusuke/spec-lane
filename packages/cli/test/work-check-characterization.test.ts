@@ -6,8 +6,8 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { listActiveTaskRunsForIntent } from "../src/commands/work.js";
 import { emptyAgentCostHome } from "./helpers/agent-cost-home.js";
 import {
-  type LaneRun,
   hasDist,
+  type LaneRun,
   laneEnv,
   normalizeOutput,
   runLaneCli,
@@ -298,7 +298,6 @@ describeIfDist(
         expect(listed.map((e) => e.phase)).toEqual(["3_implement", "2_spec"]);
       } finally {
         if (previous === undefined) {
-          // biome-ignore lint/performance/noDelete: see commands.test.ts's own comment
           delete process.env.LANE_DATA_DIR;
         } else {
           process.env.LANE_DATA_DIR = previous;

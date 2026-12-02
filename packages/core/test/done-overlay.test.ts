@@ -4,11 +4,11 @@ import { join } from "node:path";
 import { type LaneState, LaneStateSchemaV3, type LedgerEntry } from "@lane/schemas";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import {
-  type DoneOverlay,
-  DoneOverlayVersionError,
   applyDoneOverlay,
   assertDoneOverlayWritable,
   createDoneOverlay,
+  type DoneOverlay,
+  DoneOverlayVersionError,
   doneOverlayPath,
   effectiveLedger,
   inspectDoneOverlay,
@@ -32,7 +32,6 @@ describe("done overlay read/write", () => {
     // `process.env.X = undefined` does NOT delete the var — Node's env proxy coerces the
     // assigned value to the string "undefined", which resolveDataDir() would then read
     // back as a truthy (bogus) path. `delete` is required for real removal.
-    // biome-ignore lint/performance/noDelete: see comment above
     delete process.env.LANE_DATA_DIR;
   });
 
@@ -144,9 +143,7 @@ describe("done overlay read/write", () => {
     );
     const overlay = readDoneOverlay(specDir, "I-2026-07-31-unknown-key");
     expect(overlay).not.toBeNull();
-    expect((overlay?.state_delta as Record<string, unknown>).unexpected_field).toBe(
-      "should be preserved",
-    );
+    expect(overlay?.state_delta).toHaveProperty("unexpected_field", "should be preserved");
   });
 
   it("isDoneOverlayGuarded is true only once an overlay exists for a 4_verify lane", () => {
@@ -621,7 +618,6 @@ describe("issue #50: done overlay forward-compat guard", () => {
   });
 
   afterEach(() => {
-    // biome-ignore lint/performance/noDelete: `= undefined` stringifies to "undefined"
     delete process.env.LANE_DATA_DIR;
   });
 

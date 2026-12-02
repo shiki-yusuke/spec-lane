@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { buildKnowledgeRecordFromLegacyMemory } from "@lane/core";
 import { writeKnowledgeRecord } from "../knowledge-store.js";
-import { type RejectEntry, migrationReportsDir, writeRejectReport } from "../reject-report.js";
+import { migrationReportsDir, type RejectEntry, writeRejectReport } from "../reject-report.js";
 import type { CommandResult } from "./start.js";
 
 export interface MigrateLegacyKnowledgeOptions {

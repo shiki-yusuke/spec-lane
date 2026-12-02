@@ -3,7 +3,7 @@ import { dirname, join } from "node:path";
 import { buildObservationFromLegacyLaneState, computeDigest } from "@lane/core";
 import { parse as parseYaml } from "yaml";
 import { writeCalibrationRecord } from "../calibration-store.js";
-import { type RejectEntry, migrationReportsDir, writeRejectReport } from "../reject-report.js";
+import { migrationReportsDir, type RejectEntry, writeRejectReport } from "../reject-report.js";
 import type { CommandResult } from "./start.js";
 
 export interface MigrateLegacyLedgerOptions {

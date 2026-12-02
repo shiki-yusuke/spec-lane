@@ -2,8 +2,8 @@ import { spawn, spawnSync } from "node:child_process";
 import {
   existsSync,
   lstatSync,
-  readFileSync,
   readdirSync,
+  readFileSync,
   readlinkSync,
   realpathSync,
   writeFileSync,

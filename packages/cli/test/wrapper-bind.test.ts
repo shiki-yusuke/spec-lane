@@ -3,11 +3,11 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import {
+  detectWrapperAgent,
+  runWrapperBind,
   WrapperBindConflictError,
   WrapperBindTimeoutError,
   WrapperUnsupportedCommandError,
-  detectWrapperAgent,
-  runWrapperBind,
 } from "../src/wrapper-bind.js";
 
 // M0 spec-lane 0.5.0 — exercises the wrapper-binding strategy against small fake

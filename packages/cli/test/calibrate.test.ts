@@ -91,7 +91,6 @@ describeOrSkip("runCalibrate (real agent-cost subprocess)", () => {
   });
 
   afterEach(() => {
-    // biome-ignore lint/performance/noDelete: process.env.X = undefined coerces to the string "undefined", not real deletion
     delete process.env.LANE_DATA_DIR;
   });
 
@@ -330,7 +329,6 @@ describe("runCalibrate (fake agent-cost, MP-8 lane-scope ledger entry)", () => {
   });
 
   afterEach(() => {
-    // biome-ignore lint/performance/noDelete: process.env.X = undefined coerces to the string "undefined", not real deletion
     delete process.env.LANE_DATA_DIR;
   });
 
@@ -655,7 +653,6 @@ describe("runCalibrate against a real-shaped v2 lane-state.json (MP-8 Rule 8b)",
       const laneEntry = upgraded.cost_ledger.find((e) => e.scope === "lane");
       expect(laneEntry?.tokens).toBe(200_000);
     } finally {
-      // biome-ignore lint/performance/noDelete: process.env.X = undefined coerces to the string "undefined", not real deletion
       delete process.env.LANE_DATA_DIR;
     }
   });
@@ -679,7 +676,6 @@ describe("runCalibrate -- I-2026-09-10-agent-cost-v2-basis-gate basis gate", () 
   });
 
   afterEach(() => {
-    // biome-ignore lint/performance/noDelete: process.env.X = undefined coerces to the string "undefined", not real deletion
     delete process.env.LANE_DATA_DIR;
   });
 
@@ -1015,13 +1011,11 @@ describe("runCalibrate -- cohort producer (I-2026-10-15-cohort-producer)", () =>
     fakeBinDir = mkdtempSync(join(tmpdir(), "lane-calibrate-cohort-bin-"));
     process.env.LANE_DATA_DIR = mkdtempSync(join(tmpdir(), "lane-calibrate-cohort-data-"));
     savedProfileEnv = process.env.LANE_PROFILE_PATH;
-    // biome-ignore lint/performance/noDelete: process.env.X = undefined coerces to the string "undefined", not real deletion
     delete process.env.LANE_PROFILE_PATH;
     runStart(intentId, { specDir });
   });
 
   afterEach(() => {
-    // biome-ignore lint/performance/noDelete: process.env.X = undefined coerces to the string "undefined", not real deletion
     delete process.env.LANE_DATA_DIR;
     if (savedProfileEnv !== undefined) process.env.LANE_PROFILE_PATH = savedProfileEnv;
     vi.restoreAllMocks();
@@ -1342,7 +1336,6 @@ describeIfBuilt("lane calibrate --profile through main.ts (TEST-08)", () => {
         routing_policy_digest: "1".repeat(64),
       });
     } finally {
-      // biome-ignore lint/performance/noDelete: process.env.X = undefined coerces to the string "undefined", not real deletion
       delete process.env.LANE_DATA_DIR;
     }
   });

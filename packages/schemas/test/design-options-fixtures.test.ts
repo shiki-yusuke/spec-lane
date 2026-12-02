@@ -1,7 +1,6 @@
-import { readFileSync, readdirSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import addFormatsModule from "ajv-formats";
 // The vendored upstream schema declares itself draft 2020-12 ($schema field) -- ajv's
 // default export only ships draft-07's meta-schema, so this file needs the dedicated
 // Ajv2020 build (differential.test.ts's own fixtures predate 2020-12 and don't need this).
@@ -9,7 +8,10 @@ import addFormatsModule from "ajv-formats";
 // export is not typed as constructable even though it works at runtime, so this imports
 // the named `Ajv2020` export instead.
 import { Ajv2020 as Ajv2020Ctor } from "ajv/dist/2020.js";
+import addFormatsModule from "ajv-formats";
+
 const addFormats = addFormatsModule as unknown as (ajv: InstanceType<typeof Ajv2020Ctor>) => void;
+
 import { describe, expect, it } from "vitest";
 import { DesignOptionsDocSchema } from "../src/design-options.js";
 

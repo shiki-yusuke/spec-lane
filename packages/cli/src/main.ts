@@ -21,18 +21,18 @@ import { runMigrateLegacyKnowledge } from "./commands/migrate-legacy-knowledge.j
 import { runMigrateLegacyLedger } from "./commands/migrate-legacy-ledger.js";
 import { runNext } from "./commands/next.js";
 import { runReworkClassify } from "./commands/rework-classify.js";
-import { runStart } from "./commands/start.js";
 import type { CommandResult } from "./commands/start.js";
+import { runStart } from "./commands/start.js";
 import { runStatus } from "./commands/status.js";
 import { runUsageImport } from "./commands/usage-import.js";
 import { runValidate } from "./commands/validate.js";
 import {
-  WORK_RUN_TASK_RUN_ENV,
-  type WorkCheckResult,
   runWorkBind,
   runWorkCheck,
   runWorkRun,
   runWorkStart,
+  WORK_RUN_TASK_RUN_ENV,
+  type WorkCheckResult,
   workCheckNeedsStdin,
 } from "./commands/work.js";
 import { LANE_VERSION } from "./version.js";

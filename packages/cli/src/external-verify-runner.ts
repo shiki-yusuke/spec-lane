@@ -1,9 +1,9 @@
 import { spawnSync } from "node:child_process";
 import {
+  classifyExternalVerifyResult,
   EXTERNAL_VERIFY_ACTIVE_ENV,
   type ExternalVerifyOutcome,
   type ExternalVerifyPlan,
-  classifyExternalVerifyResult,
   truncateExternalVerifyOutput,
 } from "@lane/core";
 

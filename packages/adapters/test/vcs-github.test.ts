@@ -76,9 +76,7 @@ describe("GithubVcsAdapter", () => {
     afterEach(() => {
       // `process.env.X = undefined` does NOT delete the var — Node's env proxy coerces
       // the assigned value to the string "undefined". `delete` is required for real removal.
-      // biome-ignore lint/performance/noDelete: see comment above
       delete process.env.FAKE_CLI_RECORD_FILE;
-      // biome-ignore lint/performance/noDelete: see comment above
       delete process.env.FAKE_CLI_STDOUT;
     });
 

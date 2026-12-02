@@ -1,7 +1,7 @@
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
-import { scanAgentMetricsPersonalDimensions } from "@lane/core";
 import type { TelemetryAdapter, TelemetryMeasureOptions } from "@lane/core";
+import { scanAgentMetricsPersonalDimensions } from "@lane/core";
 import { type AgentCostMeasureResult, AgentCostMeasureResultSchema } from "@lane/schemas";
 import { DEFAULT_AGENT_COST_TIMEOUT_MS, describeAgentCostFailure } from "../agent-cost-exec.js";
 

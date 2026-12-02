@@ -10,10 +10,10 @@ import {
 } from "@lane/schemas";
 import { describe, expect, it } from "vitest";
 import {
+  externalVerifyGate,
   type Gate,
   type GateContext,
   type GateTrigger,
-  externalVerifyGate,
   gateRulesetVersionGate,
   premiseEvidenceGate,
   promotionWeakeningGate,

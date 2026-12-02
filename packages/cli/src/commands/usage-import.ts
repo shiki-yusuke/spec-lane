@@ -1,14 +1,13 @@
 import { AgentCostTelemetryAdapter, TelemetryImportFailed } from "@lane/adapters";
 import {
-  type DoneOverlay,
-  DoneOverlayVersionError,
-  type WorkActiveEntry,
   appendTraceEvent,
   assertDoneOverlayWritable,
   buildAttributionAuditResult,
   buildAttributionProjection,
   buildPhaseScopedLedgerEntries,
   buildTraceEvent,
+  type DoneOverlay,
+  DoneOverlayVersionError,
   effectiveLedger,
   inspectDoneOverlay,
   isDoneOverlayGuarded,
@@ -19,6 +18,7 @@ import {
   recomputeIncludedInKpi,
   updateDoneOverlay,
   upsertLedgerEntry,
+  type WorkActiveEntry,
 } from "@lane/core";
 import type { AgentCostMeasureResult, LedgerEntry, TraceEvent } from "@lane/schemas";
 import { effectiveLedgerSessionIds } from "../attribution-store.js";

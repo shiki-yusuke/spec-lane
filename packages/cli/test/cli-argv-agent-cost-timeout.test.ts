@@ -129,7 +129,6 @@ describeOrSkip("issue #42: --agent-cost-timeout-ms reaches every command (dist s
   });
 
   afterEach(() => {
-    // biome-ignore lint/performance/noDelete: process.env.X = undefined coerces to "undefined"
     delete process.env.LANE_DATA_DIR;
     // sol impl review 1 (should-3): don't let every run leave four temp dirs behind.
     for (const dir of [specDir, dataDir, repoDir, binDir]) {

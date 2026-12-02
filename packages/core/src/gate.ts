@@ -557,7 +557,7 @@ export const promotionWeakeningGate: Gate = {
     const premiseSnapshot = snapshots?.premise_evidence;
     if (premiseSnapshot) {
       const current = ctx.artifacts.intent.premise_evidence;
-      if (!current || current.required !== true) {
+      if (current?.required !== true) {
         findings.push(
           `premise_evidence downgraded from required:true (method=${premiseSnapshot.method}, ` +
             `reproduced=${premiseSnapshot.reproduced}) to required:${current?.required ?? "unrecorded"}`,

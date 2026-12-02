@@ -165,7 +165,6 @@ describe("runEmitMetrics", () => {
   });
 
   afterEach(() => {
-    // biome-ignore lint/performance/noDelete: process.env.X = undefined coerces to the string "undefined", not real deletion
     delete process.env.LANE_DATA_DIR;
   });
 
@@ -609,7 +608,6 @@ describe("runEmitMetrics against a real-shaped v2 lane-state.json (MP-8 Rule 8b)
       expect(decoded.data.coverage.status).toBe("complete");
       expect(decoded.data.records).toHaveLength(1);
     } finally {
-      // biome-ignore lint/performance/noDelete: process.env.X = undefined coerces to the string "undefined", not real deletion
       delete process.env.LANE_DATA_DIR;
     }
   });

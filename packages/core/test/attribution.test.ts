@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
-  MalformedBindingRecordCaptureError,
   buildAttributionAuditResult,
   deriveBindingRecordsFromTrace,
+  MalformedBindingRecordCaptureError,
 } from "../src/attribution.js";
 import { buildTraceEvent } from "../src/trace.js";
 

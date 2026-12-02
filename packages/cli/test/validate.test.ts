@@ -22,7 +22,6 @@ describe("runValidate (critic.yaml)", () => {
   });
 
   afterEach(() => {
-    // biome-ignore lint/performance/noDelete: process.env.X = undefined coerces to the string "undefined", not real deletion
     delete process.env.LANE_DATA_DIR;
   });
 
@@ -184,7 +183,6 @@ describe("runValidate (intent.yaml schema errors)", () => {
   });
 
   afterEach(() => {
-    // biome-ignore lint/performance/noDelete: process.env.X = undefined coerces to the string "undefined", not real deletion
     delete process.env.LANE_DATA_DIR;
   });
 
@@ -229,7 +227,6 @@ describe("runValidate diagnostic dedupe", () => {
   });
 
   afterEach(() => {
-    // biome-ignore lint/performance/noDelete: process.env.X = undefined coerces to the string "undefined", not real deletion
     delete process.env.LANE_DATA_DIR;
   });
 
@@ -257,7 +254,6 @@ describe("runValidate (intent.success[] inline-comment rejection)", () => {
   });
 
   afterEach(() => {
-    // biome-ignore lint/performance/noDelete: process.env.X = undefined coerces to the string "undefined", not real deletion
     delete process.env.LANE_DATA_DIR;
   });
 

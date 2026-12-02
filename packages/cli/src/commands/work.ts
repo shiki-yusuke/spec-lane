@@ -1,9 +1,6 @@
 import { realpathSync } from "node:fs";
 import {
   AmbiguousActiveTaskRunError,
-  NoActiveTaskRunError,
-  TaskRunNotFoundError,
-  type WorkActiveEntry,
   appendTraceEvent,
   appendWorkActiveEntry,
   buildTraceEvent,
@@ -11,9 +8,12 @@ import {
   generatePhaseRunId,
   generateTaskRunId,
   inspectDoneOverlay,
+  NoActiveTaskRunError,
   readTraceEvents,
   readWorkActiveFile,
   resolveActiveTaskRun,
+  TaskRunNotFoundError,
+  type WorkActiveEntry,
   workActivePath,
 } from "@lane/core";
 import {
@@ -28,11 +28,11 @@ import { resolveSpecDir } from "../spec-dir.js";
 import { readLaneState } from "../state-store.js";
 import { LANE_VERSION } from "../version.js";
 import {
+  detectWrapperAgent,
+  runWrapperBind,
   WrapperBindConflictError,
   WrapperBindTimeoutError,
   WrapperUnsupportedCommandError,
-  detectWrapperAgent,
-  runWrapperBind,
 } from "../wrapper-bind.js";
 import type { CommandResult } from "./start.js";
 

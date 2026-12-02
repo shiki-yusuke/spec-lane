@@ -7,8 +7,8 @@ import {
   CodexBudgetAdapter,
   CodexBudgetConfigError,
   DEFAULT_AGENT_COST_TIMEOUT_MS,
-  TelemetryImportFailed,
   describeAgentCostFailure,
+  TelemetryImportFailed,
 } from "../src/index.js";
 
 // issue #42 / spec I-2026-09-17-calibrate-agent-cost-timeout -- TEST-01/02/03 (spec.md

@@ -2,11 +2,11 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
+  buildCriticSchema,
   CrossCheckIntentVsSpecSchema,
   PremiseEvidenceSchema,
   ProfileSchema,
   SuccessCriteriaRowSchema,
-  buildCriticSchema,
 } from "@lane/schemas";
 import { describe, expect, it } from "vitest";
 import { parse as parseYaml } from "yaml";

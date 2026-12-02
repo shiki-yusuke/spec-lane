@@ -354,7 +354,6 @@ describe("ordinary + retroactive bind of the same pair, through the trace ledger
 
   afterEach(() => {
     if (originalDataDir === undefined) {
-      // biome-ignore lint/performance/noDelete: process.env needs a real delete
       delete process.env.LANE_DATA_DIR;
     } else {
       process.env.LANE_DATA_DIR = originalDataDir;

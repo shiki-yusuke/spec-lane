@@ -2,10 +2,10 @@ import type { CalibrationObservation, Predictors, Profile } from "@lane/schemas"
 import { CURRENT_ACCOUNTING_BASIS, EstimateV2DecisionSchema } from "@lane/schemas";
 import { describe, expect, it } from "vitest";
 import {
-  CohortNotConfiguredError,
-  MEASURE_CONTRACT_VERSION,
   buildEstimateV2Decision,
+  CohortNotConfiguredError,
   classifyCandidateExclusion,
+  MEASURE_CONTRACT_VERSION,
   resolveEstimateV2Cohort,
 } from "../src/estimator-v2.js";
 

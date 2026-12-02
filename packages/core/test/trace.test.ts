@@ -27,7 +27,6 @@ afterEach(() => {
   // as a truthy (bogus) path. `delete` is required for real removal (same fix as
   // packages/cli/test/commands.test.ts).
   if (originalDataDir === undefined) {
-    // biome-ignore lint/performance/noDelete: see comment above
     delete process.env.LANE_DATA_DIR;
   } else {
     process.env.LANE_DATA_DIR = originalDataDir;

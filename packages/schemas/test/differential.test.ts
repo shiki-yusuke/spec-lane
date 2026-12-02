@@ -1,4 +1,4 @@
-import { readFileSync, readdirSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { Ajv } from "ajv";
@@ -7,7 +7,9 @@ import { Ajv } from "ajv";
 // even though it works correctly at runtime (a well-known upstream ajv-formats/NodeNext
 // typing gap, unrelated to lane's own module boundaries).
 import addFormatsModule from "ajv-formats";
+
 const addFormats = addFormatsModule as unknown as (ajv: Ajv) => void;
+
 import { describe, expect, it } from "vitest";
 import type { z } from "zod";
 import { CalibrationRecordSchema } from "../src/calibration.js";

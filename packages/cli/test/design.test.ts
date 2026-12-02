@@ -86,7 +86,6 @@ describe("design track (R1/R2/R27-R33/R35/R36/R41)", () => {
   });
 
   afterEach(() => {
-    // biome-ignore lint/performance/noDelete: process.env.X = undefined coerces to "undefined"
     delete process.env.LANE_DATA_DIR;
   });
 

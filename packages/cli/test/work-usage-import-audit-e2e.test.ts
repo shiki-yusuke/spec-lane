@@ -70,9 +70,7 @@ describe("full pipeline e2e: work start -> work bind -> usage-import -> attribut
   });
 
   afterEach(() => {
-    // biome-ignore lint/performance/noDelete: process.env.X = undefined coerces to the string "undefined", not real deletion
     delete process.env.LANE_DATA_DIR;
-    // biome-ignore lint/performance/noDelete: process.env.X = undefined coerces to the string "undefined", not real deletion
     delete process.env.LANE_CONFIG_DIR;
   });
 

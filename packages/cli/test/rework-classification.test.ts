@@ -4,8 +4,8 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
-  ReworkClassificationExistsError,
   doneOverlayPath,
+  ReworkClassificationExistsError,
   readDoneOverlay,
   setReworkClassification,
 } from "@lane/core";
@@ -125,7 +125,6 @@ describe("rework classification (合意 §B3)", () => {
   });
 
   afterEach(() => {
-    // biome-ignore lint/performance/noDelete: `= undefined` stringifies to "undefined"
     delete process.env.LANE_DATA_DIR;
   });
 
@@ -490,7 +489,6 @@ describeOrSkip("rework flags via the built CLI", () => {
   });
 
   afterEach(() => {
-    // biome-ignore lint/performance/noDelete: `= undefined` stringifies to "undefined"
     delete process.env.LANE_DATA_DIR;
   });
 

@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { PROFILE_PATH_ENV_VAR, loadProfile, resolveProfilePath } from "../src/profile.js";
+import { loadProfile, PROFILE_PATH_ENV_VAR, resolveProfilePath } from "../src/profile.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 // test/ -> core/ -> packages/ -> repo root -> profiles/generic.profile.yaml

@@ -113,7 +113,7 @@ export function gitWorktreeRootChain(cwd: string): string[] {
   // cycle (which git should never produce) cannot loop forever.
   const seen = new Set(chain);
   let current = innermost;
-  for (;;) {
+  while (true) {
     const parent = gitSuperprojectRoot(current);
     if (parent === null || seen.has(parent)) break;
     chain.push(parent);
