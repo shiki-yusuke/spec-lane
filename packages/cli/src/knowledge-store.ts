@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { resolveDataDir } from "@lane/core";
 import { type KnowledgeRecord, KnowledgeRecordSchema } from "@lane/schemas";

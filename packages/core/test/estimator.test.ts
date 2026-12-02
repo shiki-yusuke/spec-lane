@@ -2,9 +2,9 @@ import type { CalibrationObservation, Predictors, Profile } from "@lane/schemas"
 import { CURRENT_ACCOUNTING_BASIS } from "@lane/schemas";
 import { describe, expect, it } from "vitest";
 import {
-  ReferenceTableRequiredError,
   estimate,
   neighborDistance,
+  ReferenceTableRequiredError,
   referenceTableEstimate,
 } from "../src/estimator.js";
 

@@ -111,7 +111,6 @@ describeOrSkip(
     });
 
     afterEach(() => {
-      // biome-ignore lint/performance/noDelete: process.env.X = undefined coerces to the string "undefined", not real deletion
       delete process.env.LANE_DATA_DIR;
     });
 

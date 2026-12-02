@@ -98,7 +98,6 @@ describe("AgentCostTelemetryAdapter (production personal-dimension fail-closed c
   // verbatim by fake-cli-recorder.mjs) rather than actually unsetting the key -- delete is the
   // only correct way to clear it here, same as vcs-github.test.ts's existing cleanup.
   afterEach(() => {
-    // biome-ignore lint/performance/noDelete: see comment above -- an undefined assignment is not equivalent here
     delete process.env.FAKE_CLI_STDOUT;
   });
 

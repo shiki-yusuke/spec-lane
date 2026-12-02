@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { type Intent, IntentSchema } from "@lane/schemas";
 import { parseDocument, parse as parseYaml, stringify as stringifyYaml, visit } from "yaml";

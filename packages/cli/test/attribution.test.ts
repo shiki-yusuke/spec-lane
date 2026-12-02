@@ -19,7 +19,6 @@ describe("runAttributionAudit", () => {
   });
 
   afterEach(() => {
-    // biome-ignore lint/performance/noDelete: see commands.test.ts's own comment
     delete process.env.LANE_DATA_DIR;
   });
 

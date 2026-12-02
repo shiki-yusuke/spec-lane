@@ -177,7 +177,6 @@ describe("runUsageImport", () => {
   });
 
   afterEach(() => {
-    // biome-ignore lint/performance/noDelete: process.env.X = undefined coerces to the string "undefined", not real deletion
     delete process.env.LANE_DATA_DIR;
   });
 
@@ -373,7 +372,6 @@ describe("runUsageImport -- I-2026-09-10-agent-cost-v2-basis-gate basis gate", (
   });
 
   afterEach(() => {
-    // biome-ignore lint/performance/noDelete: process.env.X = undefined coerces to the string "undefined", not real deletion
     delete process.env.LANE_DATA_DIR;
   });
 

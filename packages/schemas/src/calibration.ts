@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { Iso8601Schema, MeasurementQualitySchema } from "./common.js";
-import { EstimateV2ReasonCodeSchema } from "./estimate-v2.js";
 import { PredictedSchema, PredictorsSchema } from "./estimate.js";
+import { EstimateV2ReasonCodeSchema } from "./estimate-v2.js";
 import { LegacyNonnegativeNumberSchema, plainObject } from "./zod-compatibility.js";
 
 // design.md §2.7 — observation (predictors + actual, always available) and prediction

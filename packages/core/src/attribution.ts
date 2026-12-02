@@ -1,9 +1,9 @@
+import type { TraceEvent } from "@lane/schemas";
 import {
   type AttributionAuditResult,
   type BindingRecord,
   BindingRecordSchema,
 } from "@lane/schemas";
-import type { TraceEvent } from "@lane/schemas";
 import type { ZodIssue } from "zod";
 
 // M0 spec-lane 0.5.0 — attribution/v1 derivation: binding-records and audit-results are

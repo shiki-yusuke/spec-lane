@@ -98,7 +98,6 @@ describe("advance --phase 5_done never touches in-repo lane-state.json (issue #4
   });
 
   afterEach(() => {
-    // biome-ignore lint/performance/noDelete: `= undefined` would stringify to "undefined"
     delete process.env.LANE_DATA_DIR;
   });
 
@@ -252,7 +251,6 @@ describe("lane validate on a lane done via overlay (issue #47)", () => {
   });
 
   afterEach(() => {
-    // biome-ignore lint/performance/noDelete: `= undefined` would stringify to "undefined"
     delete process.env.LANE_DATA_DIR;
   });
 

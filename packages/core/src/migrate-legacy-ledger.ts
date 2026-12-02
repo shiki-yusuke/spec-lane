@@ -3,8 +3,8 @@ import {
   CalibrationObservationSchema,
   LegacyNumberSchema,
   type MeasurementQuality,
-  type RiskLevel,
   plainObject,
+  type RiskLevel,
 } from "@lane/schemas";
 import { z } from "zod";
 

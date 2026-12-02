@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CORE_9_LENSES, buildCriticSchema } from "../src/critic.js";
+import { buildCriticSchema, CORE_9_LENSES } from "../src/critic.js";
 import { ProfileSchema } from "../src/profile.js";
 
 const profile = ProfileSchema.parse({

@@ -1,5 +1,4 @@
-import { mkdtempSync, readFileSync } from "node:fs";
-import { existsSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { doneOverlayPath } from "@lane/core";
@@ -103,7 +102,6 @@ describe("M5 acceptance: promotion refuses a lane weakened after its own gate pa
   });
 
   afterEach(() => {
-    // biome-ignore lint/performance/noDelete: `= undefined` would stringify to "undefined"
     delete process.env.LANE_DATA_DIR;
   });
 

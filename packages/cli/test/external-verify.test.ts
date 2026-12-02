@@ -10,9 +10,9 @@ import {
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import {
+  computeExternalVerifyDigest,
   EXTERNAL_VERIFY_ACTIVE_ENV,
   type ExternalVerifyOutcome,
-  computeExternalVerifyDigest,
 } from "@lane/core";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { parse as parseYaml, stringify as stringifyYaml } from "yaml";
@@ -137,7 +137,6 @@ describe("external verify gate: real subprocess behaviour", () => {
   });
 
   afterEach(() => {
-    // biome-ignore lint/performance/noDelete: `= undefined` would stringify to "undefined"
     delete process.env.LANE_DATA_DIR;
   });
 
@@ -376,7 +375,6 @@ describe("external verify gate: real subprocess behaviour", () => {
       });
       expect(result.exitCode).toBe(0);
     } finally {
-      // biome-ignore lint/performance/noDelete: `= undefined` would stringify to "undefined"
       delete process.env.LANE_INTENT_ID;
     }
 
@@ -401,7 +399,6 @@ describe("external verify gate: authorization and recursion (no process is start
   });
 
   afterEach(() => {
-    // biome-ignore lint/performance/noDelete: `= undefined` would stringify to "undefined"
     delete process.env.LANE_DATA_DIR;
   });
 
@@ -1401,7 +1398,6 @@ describe("external verify gate: invocation count and snapshot lifecycle", () => 
   });
 
   afterEach(() => {
-    // biome-ignore lint/performance/noDelete: `= undefined` would stringify to "undefined"
     delete process.env.LANE_DATA_DIR;
   });
 

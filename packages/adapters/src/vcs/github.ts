@@ -1,6 +1,6 @@
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
-import type { CreatePrOptions, CreatedPr, VcsAdapter } from "@lane/core";
+import type { CreatedPr, CreatePrOptions, VcsAdapter } from "@lane/core";
 
 const execFileAsync = promisify(execFile);
 

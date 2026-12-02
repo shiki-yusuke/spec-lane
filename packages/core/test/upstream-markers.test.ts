@@ -7,9 +7,9 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { diagnosePin, verifyTreeHash } from "../src/pin-verify.js";
 import {
-  type ParsedUpstreamMarker,
   discoverUpstreamMarkers,
   hashedFilesForMarker,
+  type ParsedUpstreamMarker,
   parseUpstreamMarker,
 } from "../src/upstream-markers.js";
 

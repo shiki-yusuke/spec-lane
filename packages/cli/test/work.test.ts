@@ -46,7 +46,6 @@ describe("lane work", () => {
   });
 
   afterEach(() => {
-    // biome-ignore lint/performance/noDelete: see commands.test.ts's own comment
     delete process.env.LANE_DATA_DIR;
   });
 
@@ -402,7 +401,6 @@ describe("lane work after done (retroactive)", () => {
   });
 
   afterEach(() => {
-    // biome-ignore lint/performance/noDelete: see commands.test.ts's own comment
     delete process.env.LANE_DATA_DIR;
   });
 

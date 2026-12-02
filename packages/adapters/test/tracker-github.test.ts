@@ -32,9 +32,7 @@ describe("GithubTrackerAdapter", () => {
     // `process.env.X = undefined` does NOT delete the var — Node's env proxy coerces the
     // assigned value to the string "undefined", which the fixture would then read back as
     // truthy. `delete` is required for real removal.
-    // biome-ignore lint/performance/noDelete: see comment above
     delete process.env.FAKE_CLI_RECORD_FILE;
-    // biome-ignore lint/performance/noDelete: see comment above
     delete process.env.FAKE_CLI_EXIT_CODE;
   });
 

@@ -1,6 +1,6 @@
 import { type LaneState, LaneStateSchemaV3 } from "@lane/schemas";
 import { describe, expect, it } from "vitest";
-import { type DoneOverlay, applyDoneOverlay } from "../../src/done-overlay.js";
+import { applyDoneOverlay, type DoneOverlay } from "../../src/done-overlay.js";
 import { callPython, isPythonReferenceAvailable } from "./python-harness.js";
 
 // M4 — skips gracefully without the private Python reference implementation installed

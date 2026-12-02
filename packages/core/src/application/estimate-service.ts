@@ -1,6 +1,6 @@
 import {
-  CURRENT_ACCOUNTING_BASIS,
   type CalibrationObservation,
+  CURRENT_ACCOUNTING_BASIS,
   type Estimate,
   type EstimateRevision,
   EstimateRevisionSchema,
@@ -12,8 +12,8 @@ import {
   type Profile,
   type Verification,
 } from "@lane/schemas";
-import { type NovelSurfaceDeclaration, buildEstimateV2Outcome } from "../estimator-v2.js";
 import { ReferenceTableRequiredError, estimate as runEstimator } from "../estimator.js";
+import { buildEstimateV2Outcome, type NovelSurfaceDeclaration } from "../estimator-v2.js";
 
 export const ESTIMATE_V2_COHORT_VERSION_PREFIX = "estimate/v2-cohort@";
 

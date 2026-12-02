@@ -1,18 +1,18 @@
 import { type Intent, IntentSchema, type Profile, ProfileSchema } from "@lane/schemas";
 import { describe, expect, it } from "vitest";
 import {
+  classifyExternalVerifyResult,
+  computeExternalVerifyDigest,
   EXTERNAL_VERIFY_ACTIVE_ENV,
   EXTERNAL_VERIFY_OUTPUT_MAX_CHARS,
   EXTERNAL_VERIFY_OUTPUT_MAX_LINES,
-  classifyExternalVerifyResult,
-  computeExternalVerifyDigest,
   isExternalVerifyTrigger,
   isPathInside,
   planExternalVerify,
   truncateExternalVerifyOutput,
 } from "../src/external-verify.js";
-import { externalVerifyGate } from "../src/gate.js";
 import type { GateTrigger } from "../src/gate.js";
+import { externalVerifyGate } from "../src/gate.js";
 
 // I-2026-08-29-external-verify-gate — the pure half. Nothing here spawns anything.
 

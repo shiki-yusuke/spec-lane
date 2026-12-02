@@ -1,3 +1,4 @@
+import type { ExternalVerifyOutcome } from "@lane/core";
 import {
   CURRENT_GATE_RULESET_VERSION,
   createDoneOverlay,
@@ -9,7 +10,6 @@ import {
   recordEffectiveRiskEvaluation,
   resolveProfilePath,
 } from "@lane/core";
-import type { ExternalVerifyOutcome } from "@lane/core";
 import type { GateSnapshots, Intent, Phase, ReworkClassification } from "@lane/schemas";
 import { packageDefaultProfilePath } from "../default-profile.js";
 import type { ExternalVerifyOptions } from "../gate-check.js";

@@ -3,8 +3,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { estimate } from "@lane/core";
 import {
-  CURRENT_ACCOUNTING_BASIS,
   type CalibrationObservation,
+  CURRENT_ACCOUNTING_BASIS,
   type Predictors,
   ProfileSchema,
 } from "@lane/schemas";
@@ -88,7 +88,6 @@ describe("runEstimate", () => {
   });
 
   afterEach(() => {
-    // biome-ignore lint/performance/noDelete: process.env.X = undefined coerces to the string "undefined", not real deletion
     delete process.env.LANE_DATA_DIR;
   });
 
@@ -602,7 +601,6 @@ describe("runEstimate -- estimate/v2 cohort prediction survives a global-v1 abst
   });
 
   afterEach(() => {
-    // biome-ignore lint/performance/noDelete: process.env.X = undefined coerces to the string "undefined", not real deletion
     delete process.env.LANE_DATA_DIR;
   });
 

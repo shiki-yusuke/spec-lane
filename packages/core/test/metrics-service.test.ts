@@ -5,7 +5,6 @@ import type { AgentCostRow, LedgerEntry } from "@lane/schemas";
 import { describe, expect, it } from "vitest";
 import {
   AgentMetricsPayloadTooLarge,
-  WHOLE_DELIVERY_ACTIVITY_NAME,
   buildAgentMetricsMarker,
   buildCoverage,
   buildTokenUsagePayload,
@@ -14,6 +13,7 @@ import {
   groupLedgerForMetrics,
   parseAgentMetricsMarkerFields,
   tokenUsageRecordsFromRows,
+  WHOLE_DELIVERY_ACTIVITY_NAME,
 } from "../src/application/metrics-service.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));

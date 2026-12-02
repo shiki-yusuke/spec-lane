@@ -33,7 +33,6 @@ describe("CLI commands (direct, no subprocess)", () => {
     // `process.env.X = undefined` does NOT delete the var — Node's env proxy coerces the
     // assigned value to the string "undefined", which resolveDataDir() would then read
     // back as a truthy (bogus) path. `delete` is required for real removal.
-    // biome-ignore lint/performance/noDelete: see comment above
     delete process.env.LANE_DATA_DIR;
   });
 
@@ -174,7 +173,6 @@ describe("spec_consensus gate wiring (Codex M1 review, must-1/must-2/must-3/shou
     // `process.env.X = undefined` does NOT delete the var — Node's env proxy coerces the
     // assigned value to the string "undefined", which resolveDataDir() would then read
     // back as a truthy (bogus) path. `delete` is required for real removal.
-    // biome-ignore lint/performance/noDelete: see comment above
     delete process.env.LANE_DATA_DIR;
   });
 

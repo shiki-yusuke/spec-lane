@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
-  InvalidPhaseTransitionError,
   assertValidTransition,
+  InvalidPhaseTransitionError,
   isValidTransition,
 } from "../src/phase.js";
 

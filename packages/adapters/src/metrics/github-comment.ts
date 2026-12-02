@@ -1,10 +1,10 @@
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import {
+  decodeAndVerifyAgentMetricsMarker,
+  type MetricsPublisher,
   type MetricsPublishResult,
   type MetricsPublishTarget,
-  type MetricsPublisher,
-  decodeAndVerifyAgentMetricsMarker,
 } from "@lane/core";
 
 const execFileAsync = promisify(execFile);

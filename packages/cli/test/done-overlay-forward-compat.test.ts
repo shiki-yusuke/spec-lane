@@ -1,7 +1,6 @@
 import { chmodSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { dirname } from "node:path";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { doneOverlayPath, readDoneOverlay, readTraceEvents } from "@lane/core";
 import type { Verification } from "@lane/schemas";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
@@ -126,7 +125,6 @@ describe("issue #50 A1: unknown overlay keys survive a CLI rewrite", () => {
   });
 
   afterEach(() => {
-    // biome-ignore lint/performance/noDelete: `= undefined` stringifies to "undefined"
     delete process.env.LANE_DATA_DIR;
   });
 
@@ -161,9 +159,7 @@ describe("issue #50 A1: unknown overlay keys survive a CLI rewrite", () => {
 
     const overlay = readDoneOverlay(specDir, intentId);
     expect((overlay as unknown as Record<string, unknown>).future_top_level_field).toBe("unicorn");
-    expect(
-      (overlay?.state_delta as unknown as Record<string, unknown>).future_state_delta_field,
-    ).toBe("sparkle");
+    expect(overlay?.state_delta).toHaveProperty("future_state_delta_field", "sparkle");
   });
 
   it("usage-import: unknown top-level and state_delta keys are preserved after a post-done usage-import rewrite", async () => {
@@ -201,9 +197,7 @@ describe("issue #50 A1: unknown overlay keys survive a CLI rewrite", () => {
 
     const overlay = readDoneOverlay(specDir, intentId);
     expect((overlay as unknown as Record<string, unknown>).future_top_level_field).toBe("unicorn");
-    expect(
-      (overlay?.state_delta as unknown as Record<string, unknown>).future_state_delta_field,
-    ).toBe("sparkle");
+    expect(overlay?.state_delta).toHaveProperty("future_state_delta_field", "sparkle");
   });
 });
 
@@ -222,7 +216,6 @@ describe("issue #50 A2: version guard (calibrate)", () => {
   });
 
   afterEach(() => {
-    // biome-ignore lint/performance/noDelete: `= undefined` stringifies to "undefined"
     delete process.env.LANE_DATA_DIR;
   });
 
@@ -366,7 +359,6 @@ describe("issue #50 A2: version guard (usage-import)", () => {
   });
 
   afterEach(() => {
-    // biome-ignore lint/performance/noDelete: `= undefined` stringifies to "undefined"
     delete process.env.LANE_DATA_DIR;
   });
 
@@ -483,7 +475,6 @@ describe("issue #50 A4: unreadable overlay at 4_verify fails closed (all four mu
   });
 
   afterEach(() => {
-    // biome-ignore lint/performance/noDelete: `= undefined` stringifies to "undefined"
     delete process.env.LANE_DATA_DIR;
   });
 
@@ -603,7 +594,6 @@ describe("issue #50 A4: an unreadable overlay file does not block a lane before 
   });
 
   afterEach(() => {
-    // biome-ignore lint/performance/noDelete: `= undefined` stringifies to "undefined"
     delete process.env.LANE_DATA_DIR;
   });
 

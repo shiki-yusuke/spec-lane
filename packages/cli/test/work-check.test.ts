@@ -12,29 +12,29 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
-  type WorkActiveEntry,
   appendTraceEvent,
   buildTraceEvent,
   doneOverlayPath,
   readTraceEvents,
   readWorkActiveFile,
   traceLedgerPath,
+  type WorkActiveEntry,
   workActivePath,
   writeWorkActiveFile,
 } from "@lane/core";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { runStart } from "../src/commands/start.js";
 import {
-  WORK_RUN_TASK_RUN_ENV,
   escapeWorkCheckDisplay,
   runWorkBind,
   runWorkRun,
   runWorkStart,
+  WORK_RUN_TASK_RUN_ENV,
 } from "../src/commands/work.js";
 import {
-  type LaneRun,
   distMainPath,
   hasDist,
+  type LaneRun,
   laneEnv,
   patchLaneState,
   runLaneCli,
@@ -84,7 +84,6 @@ beforeEach(() => {
 });
 
 afterEach(() => {
-  // biome-ignore lint/performance/noDelete: see commands.test.ts's own comment
   delete process.env.LANE_DATA_DIR;
 });
 

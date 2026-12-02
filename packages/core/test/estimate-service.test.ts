@@ -1,6 +1,6 @@
 import {
-  CURRENT_ACCOUNTING_BASIS,
   type CalibrationObservation,
+  CURRENT_ACCOUNTING_BASIS,
   EstimateV2DecisionSchema,
   type Intent,
   IntentSchema,
@@ -11,13 +11,13 @@ import {
 import { describe, expect, it } from "vitest";
 import {
   AbstainedRevisionCannotBeBaselineError,
-  type BuildEstimateRevisionInput,
   adoptBaselineRevision,
+  type BuildEstimateRevisionInput,
   buildEstimateRevision,
   buildPredictorsFromIntent,
   createEstimate,
 } from "../src/application/estimate-service.js";
-import { ReferenceTableRequiredError, estimate } from "../src/estimator.js";
+import { estimate, ReferenceTableRequiredError } from "../src/estimator.js";
 
 const intent: Intent = IntentSchema.parse({
   schema_version: "1.0",

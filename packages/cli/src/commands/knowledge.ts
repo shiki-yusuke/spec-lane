@@ -1,8 +1,8 @@
 import { randomUUID } from "node:crypto";
 import {
+  isKnowledgeRecordInScope,
   type LensKnowledgeQuery,
   SCORING_VERSION,
-  isKnowledgeRecordInScope,
   scoreKnowledgeRecord,
   selectKnowledgeRefs,
 } from "@lane/core";
