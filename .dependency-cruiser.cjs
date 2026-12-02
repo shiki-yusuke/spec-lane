@@ -7,7 +7,8 @@
  * and forbids any package-level cycle (design.md §9 checkpoint 4).
  *
  * A sibling imported by package name (`@lane/core`) resolves to its built
- * `dist/`, so the layer rules match both `src` and `dist`. A sibling that is
+ * `dist/`, so the layer rules match the whole
+ * sibling package directory (src, dist, package.json). A sibling that is
  * not declared in the importer's package.json cannot be resolved at all and is
  * caught by `not-to-unresolvable` (run `pnpm build` before `pnpm depcheck`).
  */
@@ -33,21 +34,21 @@ module.exports = {
       severity: "error",
       comment: "packages/schemas must not depend on core/adapters/cli (schemas is the bottom layer).",
       from: { path: "^packages/schemas/src" },
-      to: { path: "^packages/(core|adapters|cli)/(src|dist)" },
+      to: { path: "^packages/(core|adapters|cli)/" },
     },
     {
       name: "core-only-depends-on-schemas",
       severity: "error",
       comment: "packages/core must not depend on adapters/cli.",
       from: { path: "^packages/core/src" },
-      to: { path: "^packages/(adapters|cli)/(src|dist)" },
+      to: { path: "^packages/(adapters|cli)/" },
     },
     {
       name: "adapters-no-deps-on-cli",
       severity: "error",
       comment: "packages/adapters must not depend on cli.",
       from: { path: "^packages/adapters/src" },
-      to: { path: "^packages/cli/(src|dist)" },
+      to: { path: "^packages/cli/" },
     },
   ],
   options: {

@@ -11,7 +11,7 @@
     "test": "pnpm -r --if-present run test",
     "lint": "biome check .",
     "lint:fix": "biome check --write .",
-    "depcheck": "dependency-cruiser --config .dependency-cruiser.cjs --validate packages/*/src",
+    "depcheck": "dependency-cruiser --config .dependency-cruiser.cjs packages/*/src",
     "generate:json-schema": "pnpm --filter @lane/schemas run generate:json-schema",
     "build:publish": "pnpm run build && node scripts/build-publish.mjs"
   },
