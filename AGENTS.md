@@ -2,12 +2,12 @@
 
 ## Commands (run from repo root; pnpm only)
 - `CI=true pnpm install --frozen-lockfile`
-- `pnpm lint` (biome 2) / `pnpm typecheck` / `pnpm build` / `pnpm test`
+- `pnpm lint` (biome 2) / `pnpm build` / `pnpm -r run typecheck` (after build; also checks tests, as CI does — root `pnpm typecheck` covers `src` only) / `pnpm test`
 - `pnpm depcheck` — run **after** `pnpm build`: declared `@lane/*` siblings resolve to `dist/`, so without a build they are unresolvable and fail
 - `pnpm generate:json-schema` — regenerates `packages/schemas/generated`; the diff must be empty unless a schema changed
 
 ## Architecture
-- `schemas` -> `core` -> `adapters` -> `cli`. The direction is enforced by `.dependency-cruiser.cjs`: layer rules cover the whole sibling package dir, and `not-to-unresolvable` catches undeclared `@lane/*` imports
+- Layers (bottom to top): `schemas` < `core` < `adapters` < `cli`. A package may import only lower layers (`core` imports `schemas`; `adapters`/`cli` may import any lower layer). Enforced by `.dependency-cruiser.cjs`: layer rules cover the whole sibling package dir, and `not-to-unresolvable` catches undeclared `@lane/*` imports
 - Agent-facing flow: `skills/lane/SKILL.md` (Phase 1–4), `skills/lane-finish/SKILL.md` (Phase 5)
 
 ## Gotchas
