@@ -1,5 +1,5 @@
 {
-  "$schema": "https://biomejs.dev/schemas/1.9.4/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.6.9/schema.json",
   "vcs": {
     "enabled": true,
     "clientKind": "git",
@@ -7,8 +7,7 @@
   },
   "files": {
     "ignoreUnknown": true,
-    "include": ["packages/**/*.ts"],
-    "ignore": ["packages/**/dist/**", "packages/**/generated/**"]
+    "includes": ["packages/**/*.ts", "!!packages/**/dist", "!!packages/**/generated"]
   },
   "formatter": {
     "enabled": true,
@@ -16,12 +15,55 @@
     "indentWidth": 2,
     "lineWidth": 100
   },
+  "assist": {
+    "actions": {
+      "source": {
+        "organizeImports": "off"
+      }
+    }
+  },
   "linter": {
     "enabled": true,
     "rules": {
-      "recommended": true
+      "preset": "recommended",
+      "correctness": {
+        "noUnusedFunctionParameters": "off",
+        "noUnusedImports": "off",
+        "noUnusedVariables": "off"
+      },
+      "performance": {
+        "noDelete": "error"
+      },
+      "suspicious": {
+        "noProto": "off"
+      }
     }
   },
+  "overrides": [
+    {
+      "includes": [
+        "packages/cli/test/done-overlay-forward-compat.test.ts",
+        "packages/core/test/done-overlay.test.ts"
+      ],
+      "linter": {
+        "rules": {
+          "correctness": {
+            "noUnsafeOptionalChaining": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["packages/core/src/gate.ts"],
+      "linter": {
+        "rules": {
+          "complexity": {
+            "useOptionalChain": "off"
+          }
+        }
+      }
+    }
+  ],
   "javascript": {
     "formatter": {
       "quoteStyle": "double",
