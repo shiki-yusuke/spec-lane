@@ -20,7 +20,7 @@
   "dependencies": {
     "@lane/core": "workspace:*",
     "@lane/schemas": "workspace:*",
-    "yaml": "^2.9.0"
+    "yaml": "^2.9.1"
   },
   "devDependencies": {
     "typescript": "^5.7.2",
