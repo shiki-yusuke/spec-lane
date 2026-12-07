@@ -1438,12 +1438,12 @@ lane/
 - lint/format: Biome を初日から導入（rev1 の「evigate/acyclic-eval に lint script が無いので後回し」を撤回。sol のテスト戦略節の指摘）。
 - テスト: `pnpm -r test`（vitest run）。§10 のとおり「移植契約」の differential test を優先する。
 - 依存方向チェック: CI で `dependency-cruiser` を必須実行し、§2.1 の依存方向逆流と package cycle を検出する（§9 checkpoint 4 の合否基準）。
-- Node は `engines.node >= 22`、`type: "module"` で統一（evigate 慣行）。
+- Node.js は実行時に 22.12.0 以上、ソースからの開発時に 22.13.0 以上が必要（開発時の下限はルート `package.json` に記載）。`type: "module"` で統一（evigate 慣行）。
 
 **npm 公開パッケージ `spec-lane`（Track G 最終工程、2026-07-31）**: 公開するのは単一パッケージ
 `spec-lane` のみで、`@lane/*` 4パッケージの workspace 構成自体は開発用としてそのまま維持する。
 `publish/spec-lane/`（このモノレポの外、`pnpm-workspace.yaml` の対象外）に公開用
-`package.json`（name=spec-lane, repository=github.com/shiki-yusuke/spec-lane, engines.node>=22）だけを
+`package.json`（name=spec-lane, repository=github.com/shiki-yusuke/spec-lane, engines.node>=22.12.0）だけを
 手書きで置き、`scripts/build-publish.mjs`（`pnpm run build:publish`）が `packages/cli/dist/main.js`
 を esbuild で単一ファイルへ bundle して `publish/spec-lane/dist/main.js` を生成する。bundle は
 `@lane/schemas`/`core`/`adapters`/自身のソースを inline し、`workspace:*` 依存を実行時に持たない一方、

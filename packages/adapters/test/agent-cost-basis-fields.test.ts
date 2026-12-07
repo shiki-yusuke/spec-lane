@@ -31,11 +31,12 @@ describe("AgentCostTelemetryAdapter -- RULE-28 basis field bounds (TEST-41/TEST-
   const C1_CONTROL_CHAR = String.fromCharCode(0x85); // NEL (U+0085)
 
   // process.env.X = undefined would coerce to the string "undefined" (truthy, and read
-  // back by the adapter as a real value), not actual unsetting -- rest-destructuring the
-  // key out and reassigning process.env is what actually clears it.
+  // back by the adapter as a real value), not actual unsetting. Delete the key in place:
+  // replacing the whole process.env object is not reflected in the environment that
+  // child processes inherit on newer Node releases (seen on Node 24.23.0), so the
+  // previous test's FAKE_CLI_STDOUT leaked into the next spawn.
   afterEach(() => {
-    const { FAKE_CLI_STDOUT: _fakeCliStdout, ...rest } = process.env;
-    process.env = rest;
+    delete process.env.FAKE_CLI_STDOUT;
   });
 
   function withFields(fields: Record<string, unknown>): string {

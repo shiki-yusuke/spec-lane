@@ -4,7 +4,7 @@ Package: `spec-lane` · Command: `lane` · Repository: [`shiki-yusuke/spec-lane`
 
 [日本語 README](./README.ja.md)
 
-<!-- docs-sync: 2026-08-23 -->
+<!-- docs-sync: 2026-12-07 -->
 
 A local-first delivery workflow for AI-assisted changes.
 
@@ -36,7 +36,7 @@ is honest, or that its own choice of axes was complete. See "How the gates work"
 
 ## Install
 
-Requires Node.js >= 22.
+Requires Node.js 22.12.0 or later.
 
 ```bash
 npm install -g spec-lane
@@ -45,18 +45,18 @@ lane --version
 
 ### From source (for contributing to `lane` itself)
 
-Requires [pnpm](https://pnpm.io/) too (`corepack enable` gets you `pnpm` on a recent Node
-without a separate install). This checkout is a pnpm workspace of four `@lane/*` packages
-(`schemas`/`core`/`adapters`/`cli`) that `pnpm -r run build` compiles independently — the
-published `spec-lane` package above is instead a single self-contained bundle produced by
-`node scripts/build-publish.mjs` from that same source (see that script's header comment for
-why); you don't need to know about the bundle step to work on `lane` day to day.
+Building from source requires Node.js 22.13.0 or later on the 22 line, or Node.js 24.x / 26.0.0 and later (Node.js 23 and 25 are not supported by the test toolchain). The commands below use npm to
+run the [pnpm](https://pnpm.io/) version pinned in `package.json`. This checkout is a
+pnpm workspace of four `@lane/*` packages (`schemas`/`core`/`adapters`/`cli`) that
+`pnpm -r run build` compiles independently. For publication, `node scripts/build-publish.mjs`
+produces a single self-contained `spec-lane` bundle from the same source.
 
 ```bash
 git clone https://github.com/shiki-yusuke/spec-lane.git
 cd spec-lane
-pnpm install
-pnpm -r run build
+pnpm_package=$(node -p 'require("./package.json").packageManager')
+npm exec --yes --package "$pnpm_package" -- pnpm install --frozen-lockfile
+npm exec --yes --package "$pnpm_package" -- pnpm -r run build
 ```
 
 Make the `lane` command available globally from this checkout:
