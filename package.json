@@ -16,8 +16,8 @@
     "build:publish": "pnpm run build && node scripts/build-publish.mjs"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.9",
-    "@types/node": "^22.10.2",
+    "@biomejs/biome": "^2.6.10",
+    "@types/node": "^22.20.7",
     "dependency-cruiser": "^18.9.0",
     "esbuild": "0.28.2",
     "typescript": "^5.7.2",
