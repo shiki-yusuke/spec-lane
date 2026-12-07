@@ -5,7 +5,7 @@ local-firstなdelivery workflowです。
 
 [English README](./README.md) | [npm](https://www.npmjs.com/package/spec-lane) | [MIT](./LICENSE)
 
-<!-- docs-sync: 2026-08-23 -->
+<!-- docs-sync: 2026-12-07 -->
 
 英語の[README.md](./README.md)が正本です。この日本語版は逐語訳ではなく、初めて使う人が
 5〜10分で全体像と安全な使い方を把握するための短縮版です。
@@ -65,7 +65,7 @@ docs/spec/<intent-id>/
 
 ## Install
 
-Node.js 22以上が必要です。
+Node.js 22.12.0以上が必要です。
 
 ```bash
 npm install -g spec-lane

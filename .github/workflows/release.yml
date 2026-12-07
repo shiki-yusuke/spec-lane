@@ -32,7 +32,7 @@ jobs:
           node-version: 24
 
       - name: Install pnpm
-        run: corepack enable
+        uses: pnpm/action-setup@0977fd99725f1db4007ccb2928dbb4e90d06cc86 # v6.0.10
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
@@ -116,7 +116,8 @@ jobs:
           node-version: 24
           registry-url: https://registry.npmjs.org
 
-      # Trusted Publishing needs npm >= 11.5.1; Node 22 bundles npm 10.
+      # Node 24 bundles npm 11. Pin the CLI so Trusted Publishing uses a consistent
+      # version above its minimum of npm 11.5.1.
       - name: Install npm 11
         run: npm install -g npm@11.20.0
 

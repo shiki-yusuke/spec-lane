@@ -6,6 +6,12 @@ deprecation period.
 
 ## Unreleased
 
+### Changed
+
+- Raise the minimum Node.js version for `spec-lane` to 22.12.0. Node.js 18 and 20
+  have reached end of life. If you use Node.js older than 22.12.0, upgrade Node.js
+  before updating `spec-lane`.
+
 ## 0.16.0
 
 A minor release. Fixes GHSA-mrhx-c7xc-m3w5 by moving core, schemas, and cli to Zod 4; the generated JSON Schemas are byte-identical and file inputs are accepted exactly as in 0.15.0 (exit codes unchanged, diagnostic wording follows Zod 4). Also documents that estimate/v2 abstains with `NOVEL_SURFACE_UNKNOWN` when `novel_surface` is undeclared. No breaking change to persisted schemas or the CLI.
