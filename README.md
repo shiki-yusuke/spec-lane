@@ -45,7 +45,7 @@ lane --version
 
 ### From source (for contributing to `lane` itself)
 
-Building from source requires Node.js 22.13.0 or later on the 22 line, or Node.js 24 / 26 (Node.js 23 and 25 are not supported by the test toolchain). The commands below use npm to
+Building from source requires Node.js 22.13.0 or later on the 22 line, or Node.js 24.x / 26.0.0 and later (Node.js 23 and 25 are not supported by the test toolchain). The commands below use npm to
 run the [pnpm](https://pnpm.io/) version pinned in `package.json`. This checkout is a
 pnpm workspace of four `@lane/*` packages (`schemas`/`core`/`adapters`/`cli`) that
 `pnpm -r run build` compiles independently. For publication, `node scripts/build-publish.mjs`
