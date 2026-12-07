@@ -12,6 +12,6 @@
 
 ## Gotchas
 - `packages/core/test/differential` skips unless the private Python reference is importable; a skip is normal
-- Keep `@types/node` on 22.x to match the runtime floor of Node.js 22.12.0. The private workspace requires Node.js 22.13.0 or later. TypeScript 7 is blocked: tests use the JS compiler API (`createSourceFile`)
+- Keep `@types/node` on 22.x to match the runtime floor of Node.js 22.12.0. The private workspace requires Node.js `^22.13.0 || ^24.0.0 || >=26.0.0`. TypeScript 7 is blocked: tests use the JS compiler API (`createSourceFile`)
 - Biome keeps v1 recommended rules as explicit errors and keeps import sorting on; do not drop them when upgrading
 - Releases: `docs/releasing.md` (a human pushes the tag)
