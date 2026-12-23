@@ -489,6 +489,43 @@ subdirectory. Start and check from the same cwd; a subdirectory start/check also
 same explicit `--spec-dir` (or `LANE_SPEC_DIR`). Task_runs are never closed, so an older
 task_run started at the lane's current phase still counts as in progress.
 
+### SessionStart closeout check (`lane closeout-check`)
+
+Merging a PR in the browser starts nothing on your machine, so Phase 5 (`lane-finish`) is easy to
+forget. `lane closeout-check` warns, in one line, about lanes that are merged but were never
+closed out. It is read-only, uses no network, and always exits 0, so it can never block a session.
+
+```json
+{
+  "hooks": {
+    "SessionStart": [
+      { "hooks": [{ "type": "command", "command": "lane closeout-check" }] }
+    ]
+  }
+}
+```
+
+A lane is reported when all of these hold:
+
+- its `lane-state.json` on the default branch says `4_verify` (that is where a merged lane stays;
+  see `lane-finish`) and is not aborted. The default branch is `origin/HEAD`, `origin/main` or
+  `origin/master` as last fetched, or a local `main`/`master` when there is no remote. A merge is
+  noticed after your next `git fetch` or `git pull`. A lane merged at an earlier phase is not
+  reported
+- the default branch last changed that file within 30 days (`--max-age-days <n>`, 1 to 3650), so
+  a bulk edit of old `lane-state.json` files makes those lanes look recent again.
+  Claude Code deletes transcripts after 30 days by default, so an older lane usually can no longer
+  be measured
+- no done overlay for the intent exists on this machine, from any checkout or worktree
+
+When it cannot tell, it prints nothing. That includes shallow clones, git calls that take longer
+than 3 seconds in total, and a fork whose `origin` is not the repository you merge into. If
+`origin/HEAD` still names an old default branch, run `git remote set-head origin -a`.
+
+The done overlay is local, so a teammate's lane also looks open here. In a repository you share,
+put the hook in your own settings (`~/.claude/settings.json` or `.claude/settings.local.json`)
+rather than the committed `.claude/settings.json`, and expect it to name lanes other people merged.
+
 `lane evidence export --format lane-evidence:v1 --intent <id>` prints a digest bundle of
 everything a lane has produced so far (intent/spec/verification digests, matrix/
 consensus-ack/premise-evidence summaries, done-overlay, cost-ledger totals) — a first-cut

@@ -6,6 +6,10 @@ deprecation period.
 
 ## Unreleased
 
+### Added
+
+- `lane closeout-check`: a read-only SessionStart check that warns, in one line, about lanes merged to the default branch within the last 30 days (`--max-age-days`) that have no done overlay on this machine. It reads the locally known default branch and uses no network, so a merge made in the browser is noticed after the next fetch or pull. Always exits 0 and prints nothing when there is nothing to report. See README "SessionStart closeout check".
+
 ### Changed
 
 - Raise the minimum Node.js version for `spec-lane` to 22.12.0. Node.js 18 and 20
