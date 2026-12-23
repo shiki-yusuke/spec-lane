@@ -71,16 +71,42 @@ description: "Delivery lane orchestrator's post-merge-only closeout (Phase 5, Do
    excluded from the k-NN population. That is by design. Leaving it out keeps the
    observation eligible but records only the bound sessions' cost; say which you did
    in the step 4 report.
-3.5. Optionally, `lane emit-metrics <intent-id> --post` posts this lane's measured
-   token-usage snapshot to the PR as a standardized `agent-metrics:v1` marker (design.md
-   §5.5) — useful if anything downstream (a harvester, a dashboard) is collecting these.
+3.5. **Publish the usage snapshot when this repository opts in.** The marker makes this
+   lane's token usage and estimated cost readable by anyone who can read the PR, so the
+   default is not to publish. A repository opts in with the line `lane metrics: publish`,
+   on its own, in the `AGENTS.md` or `CLAUDE.md` at its root. Check it with this command
+   (any output means opted in; no output means not):
+
+   `grep -hsxF 'lane metrics: publish' "$(git rev-parse --show-toplevel)"/{AGENTS,CLAUDE}.md`
+
+   Nothing else counts as an opt-in: not `~/.claude/CLAUDE.md`, not a file in a parent or
+   sub directory, and not a sentence that mentions the line. To opt out,
+   delete the line; commenting it out does not turn it off.
+
+   - Opted in: this step is required.
+     1. Run `lane emit-metrics <intent-id> --repository <owner/repo> --pr <pr-number>` without
+        `--post`, taking the owner, repo and number from the PR URL in step 1. (Without
+        `--repository` the CLI uses `origin`, which in a fork is a different repository.)
+     2. If it reports `coverage.status=no_data`, stop: do not post. There is nothing to
+        publish, and posting would replace a real snapshot already on the PR with an empty one.
+     3. Otherwise run the same command with `--post`. It posts the measured snapshot to the PR
+        as a standardized `agent-metrics:v1` marker (design.md §5.5) that a harvester or
+        dashboard can collect. Re-running it updates the same comment.
+   - Not opted in: do not post, unless the user asks for it in this conversation. Steps 1 to 3
+     apply then too.
+   - The user can decline for one lane, for example as an outside contributor. Do not post, and
+     say so in step 4.
+   - Do this right after calibrate. `lane emit-metrics` measures the session logs again, and
+     Claude Code deletes them after 30 days by default.
 4. Report to the user: done overlay recorded, calibration observation written, and (if a
-   baseline existed) how the prediction compared to reality.
+   baseline existed) how the prediction compared to reality. Always include one line on the
+   usage snapshot: the PR comment URL, or why there is none (not opted in, declined, nothing
+   measured, or the error `lane emit-metrics` printed). Never leave a skipped or failed step unsaid.
 
 ## Batch closeout for multiple lanes
 
 There's no batch/sync command in v1 — finish each lane individually with the steps above.
-If several lanes merged around the same time, just repeat step 1-3 per lane.
+If several lanes merged around the same time, just repeat steps 1-4 per lane.
 
 ## What this skill does *not* do
 
@@ -88,8 +114,8 @@ If several lanes merged around the same time, just repeat step 1-3 per lane.
   CLI command in v1 — TrackerAdapter exists as a port but nothing calls it yet). Update
   your own tracker manually if you use one.
 - No PR body editing, no external dashboard integration — v1 deliberately scopes this out
-  (design.md §5.3/§8). `lane emit-metrics --post` (step 3.5 above) can post a standardized
-  usage snapshot to the PR, but this skill's own flow doesn't require it.
+  (design.md §5.3/§8). The one thing it posts is the usage snapshot from step 3.5, and only
+  in a repository that opted in.
 
 ## Troubleshooting
 
