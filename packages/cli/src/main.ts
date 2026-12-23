@@ -5,6 +5,10 @@ import { Command, InvalidArgumentError } from "commander";
 import { runAdvance } from "./commands/advance.js";
 import { runAttributionAudit } from "./commands/attribution.js";
 import { runCalibrate } from "./commands/calibrate.js";
+import {
+  CLOSEOUT_CHECK_DEFAULT_MAX_AGE_DAYS,
+  runCloseoutCheck,
+} from "./commands/closeout-check.js";
 import { runConsensus } from "./commands/consensus.js";
 import type { DesignCommandResult } from "./commands/design.js";
 import {
@@ -384,6 +388,34 @@ const workCheckCommand = new Command("check")
     reportWorkCheck(result);
   });
 workCommand.addCommand(workCheckCommand);
+
+// Same containment as `lane work check`: at most one line on stdout, nothing on stderr, exit 0.
+const closeoutCheckCommand = new Command("closeout-check")
+  .description(
+    "read-only SessionStart check: warn about lanes merged to the default branch but not closed out on this machine (always exit 0)",
+  )
+  .option("--spec-dir <path>")
+  .option(
+    "--max-age-days <n>",
+    `ignore lanes merged longer ago than this (default ${CLOSEOUT_CHECK_DEFAULT_MAX_AGE_DAYS})`,
+  )
+  .configureOutput({ writeErr: () => {}, outputError: () => {} })
+  .exitOverride(() => {
+    process.exit(0);
+  })
+  .action((opts) => {
+    let warning: string | null = null;
+    try {
+      warning = runCloseoutCheck({ specDir: opts.specDir, maxAgeDays: opts.maxAgeDays });
+    } catch {
+      warning = null;
+    }
+    process.exitCode = 0;
+    // a reader that closed the pipe early must not turn into a stack trace
+    process.stdout.on("error", () => process.exit(0));
+    if (warning) process.stdout.write(`${warning}\n`);
+  });
+program.addCommand(closeoutCheckCommand);
 
 program
   .command("status")
