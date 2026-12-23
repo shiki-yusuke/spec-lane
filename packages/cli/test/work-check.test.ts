@@ -562,9 +562,21 @@ describeIfDist("lane work check", SPAWN_TIMEOUT, () => {
     expect(block).toContain("reportWorkCheck(");
     expect(block).not.toMatch(/\breport\(/);
     expect(block).toContain(".exitOverride(");
-    // containment is exclusive to the check: no other command overrides exit/output
-    expect(mainSource.match(/\.exitOverride\(/g)).toHaveLength(1);
-    expect(mainSource.match(/\.configureOutput\(/g)).toHaveLength(1);
+    // containment is exclusive to the two SessionStart hook commands: `work check` and
+    // `closeout-check`. No other command overrides exit/output.
+    const closeoutStart = mainSource.indexOf('new Command("closeout-check")');
+    expect(closeoutStart).toBeGreaterThan(end);
+    const closeoutEnd = mainSource.indexOf(
+      "program.addCommand(closeoutCheckCommand);",
+      closeoutStart,
+    );
+    expect(closeoutEnd).toBeGreaterThan(closeoutStart);
+    const closeoutBlock = mainSource.slice(closeoutStart, closeoutEnd);
+    for (const call of [/\.exitOverride\(/g, /\.configureOutput\(/g]) {
+      expect(block.match(call)).toHaveLength(1);
+      expect(closeoutBlock.match(call)).toHaveLength(1);
+      expect(mainSource.match(call)).toHaveLength(2);
+    }
   });
 
   it("TEST-09: other commands keep Commander's own parse errors (containment does not leak)", () => {
