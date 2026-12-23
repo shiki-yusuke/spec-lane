@@ -369,6 +369,11 @@ lane emit-metrics <intent-id>          # print a token-usage snapshot marker
 lane emit-metrics <intent-id> --post   # upsert it as a PR comment instead
 ```
 
+Posting makes a lane's token usage and estimated cost readable by anyone who can read the PR,
+so the `lane-finish` skill posts only in a repository that opts in with the line
+`lane metrics: publish`, on its own, in the `AGENTS.md` or `CLAUDE.md` at its root. The CLI
+itself does not check this: `--post` always posts.
+
 `spec-lane` is one reference emitter for the external `agent-metrics:v1` contract — not
 a metrics platform. What it owns:
 
