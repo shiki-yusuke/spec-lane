@@ -12,6 +12,7 @@ deprecation period.
 
 ### Changed
 
+- `lane-finish` skill: posting the usage snapshot (`lane emit-metrics --post`) is now required in a repository that opts in with `lane metrics: publish` in its root `AGENTS.md` or `CLAUDE.md`, and stays off everywhere else. The skill does not post an empty (`no_data`) snapshot. The final report must say where the snapshot was posted or why it was not.
 - Raise the minimum Node.js version for `spec-lane` to 22.12.0. Node.js 18 and 20
   have reached end of life. If you use Node.js older than 22.12.0, upgrade Node.js
   before updating `spec-lane`.

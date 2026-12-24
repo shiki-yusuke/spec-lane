@@ -15,3 +15,7 @@
 - Keep `@types/node` on 22.x to match the runtime floor of Node.js 22.12.0. The private workspace requires Node.js `^22.13.0 || ^24.0.0 || >=26.0.0`. TypeScript 7 is blocked: tests use the JS compiler API (`createSourceFile`)
 - Biome keeps v1 recommended rules as explicit errors and keeps import sorting on; do not drop them when upgrading
 - Releases: `docs/releasing.md` (a human pushes the tag)
+
+## Lane closeout
+lane metrics: publish
+- The line above opts this public repository in to `lane-finish` step 3.5: each closed lane's token usage and estimated cost is posted on its PR. Contributors may decline
