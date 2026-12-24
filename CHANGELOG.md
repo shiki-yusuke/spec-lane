@@ -6,6 +6,10 @@ deprecation period.
 
 ## Unreleased
 
+## 0.17.0
+
+A minor release. Adds `lane closeout-check`, a read-only SessionStart hook check that warns about merged lanes that were never closed out, and makes the `lane-finish` skill publish usage snapshots only in repositories that opt in. Requires Node.js 22.12.0 or later. No change to persisted schemas.
+
 ### Added
 
 - `lane closeout-check`: a read-only SessionStart check that warns, in one line, about lanes merged to the default branch within the last 30 days (`--max-age-days`) that have no done overlay on this machine. It reads the locally known default branch and uses no network, so a merge made in the browser is noticed after the next fetch or pull. Always exits 0 and prints nothing when there is nothing to report. See README "SessionStart closeout check".
@@ -13,9 +17,9 @@ deprecation period.
 ### Changed
 
 - `lane-finish` skill: posting the usage snapshot (`lane emit-metrics --post`) is now required in a repository that opts in with `lane metrics: publish` in its root `AGENTS.md` or `CLAUDE.md`, and stays off everywhere else. The skill does not post an empty (`no_data`) snapshot. The final report must say where the snapshot was posted or why it was not.
-- Raise the minimum Node.js version for `spec-lane` to 22.12.0. Node.js 18 and 20
-  have reached end of life. If you use Node.js older than 22.12.0, upgrade Node.js
-  before updating `spec-lane`.
+- Raise the minimum Node.js version for `spec-lane` from 22.0.0 to 22.12.0. If you use an older
+  Node.js, upgrade it before updating `spec-lane`.
+- Upgrade the runtime dependency `commander` from 13 to 15. The "too many arguments" error now also lists the arguments it received; exit codes are unchanged.
 
 ## 0.16.0
 
