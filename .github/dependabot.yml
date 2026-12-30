@@ -8,9 +8,7 @@ updates:
       # The runtime floor is Node.js 22.12.0, so the Node type definitions stay on 22.x.
       - dependency-name: "@types/node"
         update-types: ["version-update:semver-major"]
-      # TypeScript 7 removes the JS compiler API used by tests (createSourceFile).
-      - dependency-name: "typescript"
-        update-types: ["version-update:semver-major"]
+      # No entry for typescript-ast: Dependabot skips npm aliases, so that 5.9.3 pin is manual.
     groups:
       npm-minor-patch:
         patterns:

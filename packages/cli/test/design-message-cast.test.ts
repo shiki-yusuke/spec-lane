@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
-import ts from "typescript";
+import ts from "typescript-ast";
 import { describe, expect, it } from "vitest";
 
 /**
@@ -65,10 +65,24 @@ interface Assertion {
   enclosingFunction: string | null;
 }
 
+/**
+ * Parses with TypeScript 5.9 (`typescript-ast`) while the build uses 7.x. Syntax that only 7.x knows
+ * would be error-recovered into a tree that may be missing assertions, so any parse error throws.
+ */
+function parseStrict(file: string, source: string): ts.SourceFile {
+  const sf = ts.createSourceFile(file, source, ts.ScriptTarget.ES2022, true, ts.ScriptKind.TS);
+  const { parseDiagnostics } = sf as unknown as { parseDiagnostics?: readonly ts.Diagnostic[] };
+  if (!parseDiagnostics || parseDiagnostics.length > 0) {
+    const reason = parseDiagnostics?.[0]?.messageText ?? "parseDiagnostics is unavailable";
+    throw new Error(`cannot parse ${file}: ${JSON.stringify(reason)}`);
+  }
+  return sf;
+}
+
 /** Every `x as CatalogBackedDesignMessage` (and `<T>x` form) in one file. */
 function findBrandAssertions(file: string): Assertion[] {
   const source = readFileSync(file, "utf-8");
-  const sf = ts.createSourceFile(file, source, ts.ScriptTarget.ES2022, true, ts.ScriptKind.TS);
+  const sf = parseStrict(file, source);
   const found: Assertion[] = [];
 
   function namesBrand(type: ts.TypeNode): boolean {
@@ -124,6 +138,11 @@ describe("the brand can only be minted where the catalog produces it", () => {
     expect(files.some((f) => f.endsWith("design-messages.ts"))).toBe(true);
     expect(files.some((f) => f.endsWith("commands/design.ts"))).toBe(true);
     expect(files.some((f) => f.endsWith("gate.ts"))).toBe(true);
+  });
+
+  it("refuses a file it cannot parse instead of scanning a recovered tree", () => {
+    expect(() => parseStrict("probe.ts", "const ok = 1;")).not.toThrow();
+    expect(() => parseStrict("probe.ts", "const = as;")).toThrow(/cannot parse probe\.ts/);
   });
 
   it("would notice an assertion added somewhere else", () => {
