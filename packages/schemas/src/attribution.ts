@@ -92,8 +92,7 @@ const BindingRecordV2ObjectSchema = z
   .strict();
 
 type BindingRecordUnion =
-  | z.infer<typeof BindingRecordV1ObjectSchema>
-  | z.infer<typeof BindingRecordV2ObjectSchema>;
+  z.infer<typeof BindingRecordV1ObjectSchema> | z.infer<typeof BindingRecordV2ObjectSchema>;
 
 function refineBindingRecordInvariants(record: BindingRecordUnion, ctx: z.RefinementCtx) {
   if (record.binding_method === "manual_bind" && record.actor?.kind !== "human") {
