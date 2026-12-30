@@ -50,8 +50,7 @@ export interface RetroactiveOptions {
 }
 
 type RetroactiveCheck =
-  | { ok: true; fields: RetroactivePayloadFields | null }
-  | { ok: false; result: CommandResult };
+  { ok: true; fields: RetroactivePayloadFields | null } | { ok: false; result: CommandResult };
 
 /**
  * I-2026-11-09 (design 3) -- the done gate for `lane work start|bind`. An intent with a

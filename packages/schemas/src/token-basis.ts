@@ -21,8 +21,7 @@
 export const TOKEN_BASIS_AGENT_COST_RAW_TOTAL_V1 = "agent-cost-raw-total/v1" as const;
 export const TOKEN_BASIS_AGENT_COST_RAW_TOTAL_V2 = "agent-cost-raw-total/v2" as const;
 export type TokenBasis =
-  | typeof TOKEN_BASIS_AGENT_COST_RAW_TOTAL_V1
-  | typeof TOKEN_BASIS_AGENT_COST_RAW_TOTAL_V2;
+  typeof TOKEN_BASIS_AGENT_COST_RAW_TOTAL_V1 | typeof TOKEN_BASIS_AGENT_COST_RAW_TOTAL_V2;
 
 // RULE-30: the literal every write site stamps and every comparison site compares
 // against. D2 also names `CURRENT_ACCOUNTING_BASIS` as living "in agent-cost.ts" as an
